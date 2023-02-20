@@ -19,6 +19,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.URLEncoder;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
@@ -34,6 +35,9 @@ public class OCBookmarksRestConnector {
     private String apiRootUrl = "";
     private final NextcloudAPI nextcloudAPI;
     String TAG = this.getClass().toString();
+
+
+    private static int PAGE_SIZE = 300;
 
 
     /**
@@ -173,14 +177,13 @@ public class OCBookmarksRestConnector {
     public JSONArray getRawBookmarks() throws RequestException {
         try {
             JSONArray bookmarks = new JSONArray();
-            int pageSize = 300;
-            int resultLength = pageSize;
+            int resultLength = PAGE_SIZE;
             int page = 0;
 
-            while (resultLength == pageSize) {
+            while (resultLength == PAGE_SIZE) {
                 Collection<QueryParam> parameter = new ArrayList<>();
                 parameter.add(new QueryParam("page", String.valueOf(page++)));
-                parameter.add(new QueryParam("limit", "300"));
+                parameter.add(new QueryParam("limit", String.valueOf(PAGE_SIZE)));
                 JSONObject now = sendWithSSO("GET", "/bookmark", parameter);
                 JSONArray data = now.getJSONArray("data");
                 for (int i = 0; i < data.length(); i++) {
@@ -212,6 +215,36 @@ public class OCBookmarksRestConnector {
         JSONArray data = getRawBookmarks();
         return getFromRawJson(data);
     }
+
+    public ArrayList<Bookmark> getTagBookmarks(ArrayList<String> tags) throws RequestException {
+        JSONArray bookmarks = new JSONArray();
+        try {
+            int resultLength = PAGE_SIZE;
+            int page = 0;
+
+            while (resultLength == PAGE_SIZE) {
+                Collection<QueryParam> parameter = new ArrayList<>();
+                parameter.add(new QueryParam("page", String.valueOf(page++)));
+                parameter.add(new QueryParam("limit", String.valueOf(PAGE_SIZE)));
+                for (String tag : tags) {
+                    parameter.add(new QueryParam("tags[]", tag));
+                }
+                JSONObject now = sendWithSSO("GET", "/bookmark", parameter);
+                JSONArray data = now.getJSONArray("data");
+                for (int i = 0; i < data.length(); i++) {
+                    JSONObject bm = (JSONObject) data.get(i);
+                    bookmarks.put(bm);
+                }
+                resultLength = bookmarks.length();
+            }
+        } catch (JSONException e) {
+            throw new RequestException("Could not parse data", e);
+        }
+        ArrayList<Bookmark> results = new ArrayList<>();
+        results.addAll(Arrays.asList(getFromRawJson(bookmarks)));
+        return results;
+    }
+
 
 
     private Bookmark getBookmarkFromJsonO(JSONObject jBookmark) throws RequestException {
