@@ -3,6 +3,8 @@ package org.schabi.ocbookmarks;
 import android.content.Intent;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -57,6 +59,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 
 public class MainActivity extends AppCompatActivity {
@@ -237,26 +241,26 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void deleteBookmark(final Bookmark bookmark) {
                 setRefreshing(true);
-                new AsyncTask<Void, Void, String>() {
-                    @Override
-                    protected String doInBackground(Void... params) {
-                        OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
-                        try {
-                            connector.deleteBookmark(bookmark);
-                        } catch (Exception e) {
-                            return getString(R.string.could_not_delete_bookmark);
-                        }
-                        return null;
-                    }
 
-                    @Override
-                    protected void onPostExecute(String result) {
-                        if(result != null) {
-                            Toast.makeText(MainActivity.this, result, Toast.LENGTH_LONG);
-                        }
-                        reloadData();
+                ExecutorService executor = Executors.newSingleThreadExecutor();
+                Handler handler = new Handler(Looper.getMainLooper());
+
+                executor.execute(() -> {
+                    OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
+                    try {
+                        connector.deleteBookmark(bookmark);
+                    } catch (Exception e) {
+                        Toast.makeText(
+                                MainActivity.this,
+                                getString(R.string.could_not_delete_bookmark),
+                                Toast.LENGTH_LONG
+                        ).show();
+                        return;
                     }
-                }.execute();
+                    handler.post(() -> {
+                        reloadData();
+                    });
+                });
             }
         });
     }
@@ -269,39 +273,43 @@ public class MainActivity extends AppCompatActivity {
 
     private void addEditBookmark(final Bookmark bookmark) {
         setRefreshing(true);
-        AsyncTask<Void, Void, String> updateTask = new AsyncTask<Void, Void, String>() {
-            @Override
-            protected String doInBackground(Void... params) {
-                OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
+
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Handler handler = new Handler(Looper.getMainLooper());
+
+        executor.execute(() -> {
+            OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
 //                        loginData.token,
 //                        loginData.ssologin);
-                if(bookmark.getId() < 0) {
-                    // add new bookmark
-                    try {
-                        connector.addBookmark(bookmark);
-                    } catch (Exception e) {
-                        if(BuildConfig.DEBUG) e.printStackTrace();
-                        return getString(R.string.could_not_add_bookmark);
-                    }
-                } else {
-                    try {
-                        connector.editBookmark(bookmark);
-                    } catch (Exception e) {
-                        if(BuildConfig.DEBUG) e.printStackTrace();
-                        return getString(R.string.could_not_change_bookmark);
-                    }
-                }
-                return null;
-            }
+            if(bookmark.getId() < 0) {
+                // add new bookmark
+                try {
+                    connector.addBookmark(bookmark);
+                } catch (Exception e) {
+                    if(BuildConfig.DEBUG) e.printStackTrace();
 
-            @Override
-            protected  void onPostExecute(String result) {
-                if(result != null) {
-                    Toast.makeText(MainActivity.this, result, Toast.LENGTH_LONG).show();
+                    Toast.makeText(
+                            MainActivity.this,
+                            getString(R.string.could_not_add_bookmark),
+                            Toast.LENGTH_LONG
+                    ).show();
+                    return;
                 }
-                reloadData();
+            } else {
+                try {
+                    connector.editBookmark(bookmark);
+                } catch (Exception e) {
+                    if(BuildConfig.DEBUG) e.printStackTrace();
+                    Toast.makeText(
+                            MainActivity.this,
+                            getString(R.string.could_not_change_bookmark),
+                            Toast.LENGTH_LONG
+                    ).show();
+                    return;
+                }
             }
-        }.execute();
+            handler.post(this::reloadData);
+        });
     }
 
     @Override
