@@ -119,14 +119,12 @@ public class LoginAcitivty extends AppCompatActivity {
 
     private class TestLoginTask extends AsyncTask<LoginData, Void, Integer> {
         protected Integer doInBackground(LoginData... loginDatas) {
-            NextcloudAPI nextcloudAPI = null;
-            if (loginData.ssologin) {
-                try {
-                    nextcloudAPI = SSOUtil.getNextcloudAPI(LoginAcitivty.this, SingleAccountHelper.getCurrentSingleSignOnAccount(LoginAcitivty.this));
-                } catch (NextcloudFilesAppAccountNotFoundException | NoCurrentAccountSelectedException e) {
-                    e.printStackTrace();
-                    return SSO_FAILED;
-                }
+            NextcloudAPI nextcloudAPI;
+            try {
+                nextcloudAPI = SSOUtil.getNextcloudAPI(LoginAcitivty.this, SingleAccountHelper.getCurrentSingleSignOnAccount(LoginAcitivty.this));
+            } catch (NextcloudFilesAppAccountNotFoundException | NoCurrentAccountSelectedException e) {
+                e.printStackTrace();
+                return SSO_FAILED;
             }
 
             OCBookmarksRestConnector connector = new OCBookmarksRestConnector(nextcloudAPI);

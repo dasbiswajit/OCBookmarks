@@ -19,9 +19,9 @@ android {
     buildToolsVersion '33.0.0'
     defaultConfig {
         minSdkVersion 21
-        targetSdkVersion 33
-        versionCode 19
-        versionName "1.19"
+        targetSdkVersion 32
+        versionCode 20
+        versionName "1.20"
         applicationId "org.bisw.nxbookmarks"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

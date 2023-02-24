@@ -33,6 +33,7 @@
     <string name="no_url_entered">No URL Entered</string>
     <string name="no_title_entered">No title Entered</string>
     <string name="could_not_add_bookmark">Could not add bookmark</string>
+    <string name="bookmark_already_added">Bookmark was already added!</string>
     <string name="could_not_change_bookmark">Could not change bookmark</string>
     <string name="could_not_delete_bookmark">Could not delete bookmark</string>
     <string name="not_yet_logged_in">You are not yet logged in.</string>

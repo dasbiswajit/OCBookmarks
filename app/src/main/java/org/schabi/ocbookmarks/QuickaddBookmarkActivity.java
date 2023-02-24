@@ -19,6 +19,7 @@ import com.nextcloud.android.sso.exceptions.NoCurrentAccountSelectedException;
 import com.nextcloud.android.sso.helper.SingleAccountHelper;
 import com.nextcloud.android.sso.model.SingleSignOnAccount;
 
+import org.schabi.ocbookmarks.REST.RequestException;
 import org.schabi.ocbookmarks.REST.model.Bookmark;
 import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
 import org.schabi.ocbookmarks.api.SSOUtil;
@@ -79,11 +80,29 @@ public class QuickaddBookmarkActivity extends AppCompatActivity {
             }
 
             OCBookmarksRestConnector connector = new OCBookmarksRestConnector(nextcloudAPI);
+
+            boolean bookmarkExists = false;
             try {
-                connector.addBookmark(bookmark);
-            } catch (Exception e) {
-                if(BuildConfig.DEBUG) e.printStackTrace();
-                result = getString(R.string.could_not_add_bookmark);
+                for (Bookmark remoteBookmark: connector.getTagBookmarks(list)) {
+                    if (remoteBookmark.getTitle().equals(bookmark.getTitle())
+                            && remoteBookmark.getUrl().equals(bookmark.getUrl())) {
+                        bookmarkExists = true;
+                        break;
+                    }
+                }
+            } catch (RequestException e) {
+                e.printStackTrace();
+            }
+
+            if(!bookmarkExists){
+                try {
+                    connector.addBookmark(bookmark);
+                } catch (Exception e) {
+                    if(BuildConfig.DEBUG) e.printStackTrace();
+                    result = getString(R.string.could_not_add_bookmark);
+                }
+            } else {
+                result = getString(R.string.bookmark_already_added);
             }
             String finalResult = result;
             handler.post(() -> {
