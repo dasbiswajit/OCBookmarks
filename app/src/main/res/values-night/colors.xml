@@ -12,9 +12,10 @@
     <color name="editTitlebarTextColor">#ffffff</color>
 
 
-    <color name="appbar">@android:color/white</color>
-    <color name="textColor">#C5C5C5</color>
-    <color name="subtextColor">#757575</color>
-    <color name="iconColor">#C5C5C5</color>
+
+    <color name="appbar">#121212</color>
+    <color name="textColor">#FFFFFF</color>
+    <color name="subtextColor">#FFFFFF</color>
+    <color name="iconColor">#FFFFFF</color>
 
 </resources>
