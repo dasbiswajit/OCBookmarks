@@ -67,7 +67,6 @@ public class MainActivity extends AppCompatActivity {
 
     private NextcloudAPI mNextcloudAPI = null;
 
-    private static final String BOOKMARK_FRAGMENT = "bookmark_fragment";
     private BookmarkFragment mBookmarkFragment = null;
     private ProgressBar mainProgressBar;
 
@@ -147,6 +146,11 @@ public class MainActivity extends AppCompatActivity {
                 searchBookmarks(newText);
                 return false;
             }
+        });
+        searchBar.setOnCloseListener(() -> {
+            searchToolbar.setVisibility(View.GONE);
+            normalToolbar.setVisibility(View.VISIBLE);
+            return false;
         });
 
 
