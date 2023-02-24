@@ -62,13 +62,13 @@
                     android:textColor="@color/subtextColor"
                     android:textSize="16sp" />
 
-                <androidx.appcompat.widget.AppCompatImageView
+                <ImageButton
                     android:id="@+id/accountSwitcher"
                     android:layout_width="?attr/actionBarSize"
                     android:layout_height="?attr/actionBarSize"
                     android:layout_gravity="center_vertical|end"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="12dp"
+                    app:tint="@color/iconColor"
                     app:srcCompat="@drawable/ic_baseline_account_circle" />
             </LinearLayout>
 

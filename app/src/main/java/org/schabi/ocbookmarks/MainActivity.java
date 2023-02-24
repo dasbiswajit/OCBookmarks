@@ -14,6 +14,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,9 +25,13 @@ import androidx.fragment.app.FragmentManager;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
+import com.nextcloud.android.sso.AccountImporter;
 import com.nextcloud.android.sso.BuildConfig;
 import com.nextcloud.android.sso.api.NextcloudAPI;
+import com.nextcloud.android.sso.exceptions.AccountImportCancelledException;
+import com.nextcloud.android.sso.exceptions.AndroidGetAccountsPermissionNotGranted;
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException;
+import com.nextcloud.android.sso.exceptions.NextcloudFilesAppNotInstalledException;
 import com.nextcloud.android.sso.exceptions.NoCurrentAccountSelectedException;
 import com.nextcloud.android.sso.exceptions.SSOException;
 import com.nextcloud.android.sso.helper.SingleAccountHelper;
@@ -75,6 +80,7 @@ public class MainActivity extends AppCompatActivity {
     private ImageButton backButton;
     private SearchView searchBar;
     private ImageButton menuButton;
+    private ImageButton accountSwitcher;
 
     private static final String TAG = MainActivity.class.toString();
 
@@ -110,6 +116,7 @@ public class MainActivity extends AppCompatActivity {
         backButton = findViewById(R.id.backButton);
         searchBar = findViewById(R.id.searchbar);
         menuButton = findViewById(R.id.menu_button);
+        accountSwitcher = findViewById(R.id.accountSwitcher);
 
         searchButton.setOnClickListener(v -> {
             searchToolbar.setVisibility(View.VISIBLE);
@@ -142,6 +149,16 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+
+        accountSwitcher.setOnClickListener( v -> {
+            try {
+                AccountImporter.pickNewAccount(MainActivity.this);
+            } catch (NextcloudFilesAppNotInstalledException | AndroidGetAccountsPermissionNotGranted e) {
+                e.printStackTrace();
+            }
+        });
+
+
         FloatingActionButton fab = findViewById(R.id.fab);
         fab.setOnClickListener(view -> {
             EditBookmarkDialog bookmarkDialog = new EditBookmarkDialog();
@@ -170,19 +187,28 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    public void onRestoreInstanceState(Bundle inState) {
-        super.onRestoreInstanceState(inState);
-        FragmentManager fm = getSupportFragmentManager();
-        mBookmarkFragment = (BookmarkFragment) fm.getFragment(inState, BOOKMARK_FRAGMENT);
-        setupBookmarkFragmentListener();
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        try {
+            AccountImporter.onActivityResult(requestCode, resultCode, data, this, (account) -> {
+                SingleAccountHelper.setCurrentAccount(this.getApplicationContext(), account.name);
+                mBookmarkFragment = new BookmarkFragment();
+                mNextcloudAPI = null;
+                setupBookmarkFragmentListener();
+                prepareSSO();
+            });
+        } catch (AccountImportCancelledException e) {
+            Log.i("log", "Account import has been canceled.");
+        }
     }
 
     @Override
-    public void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        FragmentManager fm = getSupportFragmentManager();
-        fm.putFragment(outState, BOOKMARK_FRAGMENT, mBookmarkFragment);
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        AccountImporter.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
     }
+
 
     private void setupBookmarkFragmentListener() {
 
@@ -234,13 +260,6 @@ public class MainActivity extends AppCompatActivity {
     private void searchBookmarks(String query) {
         if(mBookmarkFragment != null) {
             mBookmarkFragment.search(query);
-        }
-
-        if(!query.isBlank()) {
-            String searchInAction = getString(R.string.search_active);
-            searchButton.setText(searchInAction + " " + query);
-        } else {
-            searchButton.setText(getString(R.string.search_in_all));
         }
     }
 
