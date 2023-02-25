@@ -1,1 +1,1 @@
-A front end for the Nextcloud Bookmark app
+A front end for the Nextcloud Bookmarks app

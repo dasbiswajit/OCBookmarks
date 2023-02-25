@@ -1,1 +1,1 @@
-Un frontal pour l'application Nextcloud Bookmark
+Une interface pour l'application Nextcloud Bookmarks

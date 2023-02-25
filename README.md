@@ -16,7 +16,7 @@ by NextCloudBookmarks version [3.2.1](https://github.com/nextcloud/bookmarks/rel
 From v1.18 below features are introduced:
 
 #### ☑ Now login with nextcloud single sign-on 🔊
-#### ☑ now showing bookmarks under Folder.📁
+#### ☑ Now showing bookmarks under Folder 📁
 #### ☑ App support Multiple accounts 👩‍👩‍👧‍👧
 
 ## :arrow_forward: Access
@@ -25,7 +25,7 @@ From v1.18 below features are introduced:
       alt="Donate with PayPal"
       height="80">](https://www.paypal.me/biswajitbangalore)
 [<img src="https://raw.githubusercontent.com/stefan-niedermann/DonateButtons/master/LiberaPay.png"
-      alt="Donate using Liberapay"
+      alt="Donate with LiberaPay"
       height="80">](https://liberapay.com/bisasda/donate)
 [<img src="./assets/fdroid_badge.png"
       alt="F-Droid"
@@ -37,7 +37,7 @@ From v1.18 below features are introduced:
 
 ## :rocket: Features
 
-* SSO : Nextcloud Single Sign On 🔊 🔥. Need [nextcloud files](https://github.com/nextcloud/android) app as dependency.
+* SSO: Nextcloud Single Sign On 🔊 🔥. Need [nextcloud files](https://github.com/nextcloud/android) app as dependency.
 * Folder Structure 📁🔥
 * Works offline 🔌 (WIP)
 * Mark bookmarks as favorite Organize your bookmarks with labels 🔖
@@ -109,4 +109,4 @@ Download and install:
 ## :link: Contributions
 * All pull requests are welcome.
 
-[![ForTheBadge built-with-love](http://ForTheBadge.com/images/badges/built-with-love.svg)](https://gitlab.com/bisada/)
+[![ForTheBadge built-with-love](https://forthebadge.com/images/badges/built-with-love.svg)](https://gitlab.com/bisada/)

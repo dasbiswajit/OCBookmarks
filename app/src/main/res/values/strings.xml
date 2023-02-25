@@ -5,7 +5,7 @@
     <string name="oc_bookmark_login"></string>
 
     <!-- persistend stuff -->
-    <string name="action_change_login">Change Login</string>
+    <string name="action_change_login">Change login</string>
     <string name="tags">Tags</string>
     <string name="bookmarks">Bookmarks</string>
     <string name="loginUserHint">Username</string>
@@ -31,26 +31,26 @@
     <string name="could_not_update_tag">Could not update tag.</string>
     <string name="could_not_delete_tag">Could not delete tag.</string>
     <string name="no_url_entered">No URL Entered</string>
-    <string name="no_title_entered">No title Entered</string>
+    <string name="no_title_entered">No title entered</string>
     <string name="could_not_add_bookmark">Could not add bookmark</string>
     <string name="bookmark_already_added">Bookmark was already added!</string>
     <string name="could_not_change_bookmark">Could not change bookmark</string>
     <string name="could_not_delete_bookmark">Could not delete bookmark</string>
     <string name="not_yet_logged_in">You are not yet logged in.</string>
     <string name="bookmark_saved">Bookmark saved</string>
-    <string name="reload_icons">Reload Icons</string>
-    <string name="backup_data">Backup Bookmarks to File</string>
-    <string name="connectino_failed">Connection Failed</string>
-    <string name="content_desc_tap_to_refresh">tap to refresh</string>
+    <string name="reload_icons">Reload icons</string>
+    <string name="backup_data">Backup bookmarks to file</string>
+    <string name="connectino_failed">Connection failed</string>
+    <string name="content_desc_tap_to_refresh">Tap to refresh</string>
 
     <!-- login errors -->
-    <string name="connection_failed_login">Connection Failed. Check if\n &#x2022; You have internet access\n &#x2022; the URL is correct.\n &#x2022; you imported self signed certificates.</string>
-    <string name="login_host_not_found">Connection Failed. Check if\n &#x2022; You entered the right URL.</string>
-    <string name="login_failed">Login Failed. Check if\n &#x2022; The URL is correct.\n &#x2022; username/password is correct.\n &#x2022; Bookmark App v0.10.1 or\n higher is installed on your Nextcloud</string>
-    <string name="login_timeout">Connection Failed. Check if\n &#x2022; you have internet access.\n &#x2022; the URL is correct.\n &#x2022; you entered the right port number.</string>
+    <string name="connection_failed_login">Connection failed. Check if\n &#x2022; You have internet access.\n &#x2022; The URL is correct.\n &#x2022; You imported self signed certificates.</string>
+    <string name="login_host_not_found">Connection failed. Check if\n &#x2022; You entered the right URL.</string>
+    <string name="login_failed">Login failed. Check if\n &#x2022; The URL is correct.\n &#x2022; Username/password is correct.\n &#x2022; Bookmarks App v0.10.1 or\n higher is installed on your Nextcloud.</string>
+    <string name="login_timeout">Connection failed. Check if\n &#x2022; You have internet access.\n &#x2022; The URL is correct.\n &#x2022; You entered the right port number.</string>
     <string name="sso_failed">Could not connect via SSO. Please check that the Nextcloud app is up to date and try to delete storage of both, Nextcloud and Bookmarks in case the issue persists.</string>
-    <string name="email_subject">NextCloud BookMarks Help!</string>
-    <string name="email_body">Please Explain the issue Below</string>
+    <string name="email_subject">Nextcloud bookmarks help!</string>
+    <string name="email_body">Please explain the issue below</string>
     <string name="support_email">support@nextcloud-bookmarks.com</string>
     <string name="send_email">Send Email</string>
     <string name="E_mail">E-mail</string>
@@ -66,5 +66,5 @@
     <string name="settings">Settings</string>
     <string name="nav_open">Open Drawer</string>
     <string name="nav_close">Close Drawer</string>
-    <string name="login_error_no_bookmarks_api">Bookmark-App not installed in the selected server.</string>
+    <string name="login_error_no_bookmarks_api">Bookmarks App not installed in the selected server.</string>
 </resources>
