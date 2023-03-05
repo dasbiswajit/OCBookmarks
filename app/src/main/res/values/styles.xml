@@ -30,4 +30,9 @@
         <item name="android:windowIsFloating">true</item>
         <item name="android:backgroundDimEnabled">false</item>
     </style>
+
+    <style name="NavigationView" parent="Widget.Design.NavigationView">
+        <item name="itemIconTint">@color/iconColor</item>
+        <item name="itemTextColor">@color/subtextColor</item>
+    </style>
 </resources>
