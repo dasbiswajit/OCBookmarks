@@ -23,7 +23,7 @@
                 android:layout_height="48dp"
                 android:visibility="gone"
                 android:layout_gravity="center"
-                app:srcCompat="@drawable/star" />
+                app:srcCompat="@drawable/logo_bookmarks" />
 
             <ProgressBar
                 android:id="@+id/progressView"
