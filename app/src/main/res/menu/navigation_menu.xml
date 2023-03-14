@@ -7,7 +7,7 @@
             android:icon="@drawable/logo_bookmarks"
             android:title="@string/bookmarks"/>
 
-        <item android:id="@+id/settings"
+        <item android:id="@+id/settings_activity"
             android:icon="@drawable/ic_settings"
             android:title="@string/settings"/>
     </group>

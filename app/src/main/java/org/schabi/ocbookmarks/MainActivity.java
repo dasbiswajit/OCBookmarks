@@ -99,7 +99,9 @@ public class MainActivity extends AppCompatActivity {
         navigationview.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
 
-            if(id >= TAGLIST_MIN_ID) {
+            if(id == R.id.settings_activity) {
+                startActivity(new Intent(this, SettingsActivity.class));
+            } else if(id >= TAGLIST_MIN_ID) {
                 String tag = item.getTitle().toString();
                 mBookmarkFragment.showByTag(tag);
             } else {
