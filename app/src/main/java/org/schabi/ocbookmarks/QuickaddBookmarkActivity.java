@@ -1,6 +1,7 @@
 package org.schabi.ocbookmarks;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -11,6 +12,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.preference.PreferenceManager;
 
 import com.nextcloud.android.sso.BuildConfig;
 import com.nextcloud.android.sso.api.NextcloudAPI;
@@ -49,10 +51,15 @@ public class QuickaddBookmarkActivity extends AppCompatActivity {
         Bookmark bookmark = Bookmark.emptyInstance();
         bookmark.setTitle(title);
         bookmark.setUrl(url);
-//        bookmark.setTags(new String[] {this.getString(R.string.share_target_quick)});
+
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String tags = prefs.getString("pref_quickadd_default_tags", getString(R.string.pref_quickadd_default_tags_default));
+
         ArrayList<String> list;
         list = new ArrayList<String>();
-        list.add(String.valueOf(R.string.share_target_quick));
+        for (String s : tags.split(",")) {
+            list.add(String.valueOf(s));
+        }
         bookmark.setTags(list);
 
 

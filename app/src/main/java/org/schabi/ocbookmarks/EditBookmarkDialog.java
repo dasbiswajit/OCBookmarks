@@ -2,6 +2,7 @@ package org.schabi.ocbookmarks;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -12,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
+import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,17 +27,20 @@ import java.util.ArrayList;
 import static android.os.Build.VERSION.SDK_INT;
 
 public class EditBookmarkDialog {
-    ArrayList<String> tagList = new ArrayList<>();
+
     private static final String logTAG = "ocbookmarks";
+
     Bookmark bookmark;
     String title = "";
     String url = "";
+    ArrayList<String> tagList = new ArrayList<>();
 
     private BookmarkListener onBookmarkChangedListener;
 
-    public void newBookmark(final String title, final String url) {
+    public void newBookmark(final String title, final String url, ArrayList<String> tagList) {
         this.title = title;
         this.url = url;
+        this.tagList = tagList;
     }
 
     public AlertDialog getDialog(final Activity context, Bookmark b, BookmarkListener listener) {
@@ -48,6 +53,8 @@ public class EditBookmarkDialog {
         final EditText titleInput = (EditText) view.findViewById(R.id.titleInput);
         final EditText descriptionInput = (EditText) view.findViewById(R.id.descriptionInput);
 
+
+
         String dialogTitle = null;
 
         if(b == null) {
@@ -55,6 +62,7 @@ public class EditBookmarkDialog {
             bookmark = Bookmark.emptyInstance();
             bookmark.setTitle(title);
             bookmark.setUrl(url);
+
         } else {
             dialogTitle = "Edit bookmark";
             bookmark = b;

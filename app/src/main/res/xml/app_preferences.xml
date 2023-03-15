@@ -6,7 +6,8 @@
             app:key="pref_add_default_tags"
             app:title="@string/pref_add_default_tags_title"
             app:summary="@string/pref_add_default_tags_summary"
-            app:enabled="false"
+            app:enabled="true"
+            app:defaultValue="@string/pref_add_default_tags_default"
             />
 
         <EditTextPreference
@@ -23,7 +24,7 @@
             app:key="pref_quickadd_default_tags"
             app:title="@string/pref_quickadd_default_tags_title"
             app:summary="@string/pref_quickadd_default_tags_summary"
-            app:enabled="false"
+            app:defaultValue="@string/pref_quickadd_default_tags_default"
             />
 
         <EditTextPreference
