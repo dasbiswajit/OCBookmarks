@@ -104,7 +104,7 @@ public class MainActivity extends AppCompatActivity {
 
             if(id == R.id.settings_activity) {
                 setFragment(new SettingsFragment());
-            } else if(id == R.id.contributor_activity) {
+            } else if(id == R.id.about_activity) {
                 setFragment(new AboutFragment());
             } else if(id >= TAGLIST_MIN_ID) {
                 setFragment(mBookmarkFragment);
