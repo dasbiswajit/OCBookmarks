@@ -12,7 +12,7 @@
             android:title="@string/settings"/>
 
         <item android:id="@+id/about_activity"
-            android:icon="@drawable/ic_person"
+            android:icon="@drawable/ic_about"
             android:title="@string/about"/>
     </group>
 
