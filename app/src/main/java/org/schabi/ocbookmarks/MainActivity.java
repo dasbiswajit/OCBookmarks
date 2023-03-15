@@ -232,9 +232,11 @@ public class MainActivity extends AppCompatActivity {
             normalToolbar.setVisibility(View.VISIBLE);
             searchToolbar.setVisibility(View.GONE);
             findViewById(R.id.search_text).setVisibility(View.INVISIBLE);
+            findViewById(R.id.fab).setVisibility(View.INVISIBLE);
         } else {
             normalToolbar.setVisibility(View.VISIBLE);
             findViewById(R.id.search_text).setVisibility(View.VISIBLE);
+            findViewById(R.id.fab).setVisibility(View.VISIBLE);
         }
 
 
