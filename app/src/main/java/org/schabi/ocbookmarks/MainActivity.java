@@ -227,6 +227,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setFragment(Fragment fragment) {
+
+        if(!fragment.getClass().equals(BookmarkFragment.class)) {
+            normalToolbar.setVisibility(View.VISIBLE);
+            searchToolbar.setVisibility(View.GONE);
+            findViewById(R.id.search_text).setVisibility(View.INVISIBLE);
+        } else {
+            normalToolbar.setVisibility(View.VISIBLE);
+            findViewById(R.id.search_text).setVisibility(View.VISIBLE);
+        }
+
+
         FragmentManager fm = getSupportFragmentManager();
         fm.beginTransaction()
                 .replace(R.id.container, fragment)
