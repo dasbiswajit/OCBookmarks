@@ -23,6 +23,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -48,7 +49,9 @@ import org.schabi.ocbookmarks.REST.model.Folder;
 import org.schabi.ocbookmarks.api.SSOUtil;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 import org.schabi.ocbookmarks.listener.OnRequestReloadListener;
+import org.schabi.ocbookmarks.ui.ContributorFragment;
 import org.schabi.ocbookmarks.ui.IconHandler;
+import org.schabi.ocbookmarks.ui.SettingsFragment;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -100,11 +103,15 @@ public class MainActivity extends AppCompatActivity {
             int id = item.getItemId();
 
             if(id == R.id.settings_activity) {
-                startActivity(new Intent(this, SettingsActivity.class));
+                setFragment(new SettingsFragment());
+            } else if(id == R.id.contributor_activity) {
+                setFragment(new ContributorFragment());
             } else if(id >= TAGLIST_MIN_ID) {
+                setFragment(mBookmarkFragment);
                 String tag = item.getTitle().toString();
                 mBookmarkFragment.showByTag(tag);
             } else {
+                setFragment(mBookmarkFragment);
                 mBookmarkFragment.releaseTag();
             }
             drawerLayout.closeDrawer(this.navigationview);
@@ -219,13 +226,21 @@ public class MainActivity extends AppCompatActivity {
         AccountImporter.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
     }
 
+    private void setFragment(Fragment fragment) {
+        FragmentManager fm = getSupportFragmentManager();
+        fm.beginTransaction()
+                .replace(R.id.container, fragment)
+                .commit();
+    }
+
 
     private void setupBookmarkFragmentListener() {
 
-        FragmentManager fm = getSupportFragmentManager();
+        /*FragmentManager fm = getSupportFragmentManager();
         fm.beginTransaction()
                 .add(R.id.container, mBookmarkFragment)
-                .commit();
+                .commit();*/
+        setFragment(mBookmarkFragment);
 
         mBookmarkFragment.setOnRequestReloadListener(new OnRequestReloadListener() {
             @Override

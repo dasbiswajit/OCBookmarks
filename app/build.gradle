@@ -73,6 +73,8 @@ dependencies {
     //implementation 'com.github.desperateCoder:Android-SingleSignOn:273-multiple-params-for-key-SNAPSHOT'
     implementation "com.github.nextcloud:Android-SingleSignOn:0.6.0"
     implementation 'androidx.preference:preference:1.1.1'
+    implementation 'androidx.navigation:navigation-fragment-ktx:2.5.3'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.5.3'
     androidTestImplementation('androidx.test.espresso:espresso-core:3.5.0', {
         exclude group: 'com.android.support', module: 'support-annotations'
     })

@@ -10,6 +10,10 @@
         <item android:id="@+id/settings_activity"
             android:icon="@drawable/ic_settings"
             android:title="@string/settings"/>
+
+        <item android:id="@+id/contributor_activity"
+            android:icon="@drawable/ic_person"
+            android:title="@string/contributors"/>
     </group>
 
     <group android:id="@+id/tag_group" android:checkableBehavior="single"/>
