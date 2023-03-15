@@ -49,7 +49,7 @@ import org.schabi.ocbookmarks.REST.model.Folder;
 import org.schabi.ocbookmarks.api.SSOUtil;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 import org.schabi.ocbookmarks.listener.OnRequestReloadListener;
-import org.schabi.ocbookmarks.ui.ContributorFragment;
+import org.schabi.ocbookmarks.ui.AboutFragment;
 import org.schabi.ocbookmarks.ui.IconHandler;
 import org.schabi.ocbookmarks.ui.SettingsFragment;
 
@@ -105,7 +105,7 @@ public class MainActivity extends AppCompatActivity {
             if(id == R.id.settings_activity) {
                 setFragment(new SettingsFragment());
             } else if(id == R.id.contributor_activity) {
-                setFragment(new ContributorFragment());
+                setFragment(new AboutFragment());
             } else if(id >= TAGLIST_MIN_ID) {
                 setFragment(mBookmarkFragment);
                 String tag = item.getTitle().toString();
