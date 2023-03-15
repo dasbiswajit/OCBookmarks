@@ -24,7 +24,7 @@
     <string name="bookmark_description_hint">Description</string>
     <string name="edit_tag">Edit tag</string>
     <string name="cancel">Cancel</string>
-    <string name="add_tags">Add tags</string>
+    <string name="add_tags">Add tags:</string>
     <string name="sure_to_delete_tag">Delete this tag?</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>

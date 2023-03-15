@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.app.Activity;
 
@@ -25,18 +26,15 @@ import java.util.ArrayList;
  */
 
 public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    ArrayList<String> tagList = new ArrayList<>();
+    ArrayList<String> tagList;
     Activity context;
     LayoutInflater inflater;
-    boolean addTagMode = false;
+    boolean addTagMode;
 
-    public interface OnTagTapedListener {
+    public interface OnTagTappedListener {
         void onTagTaped(String tag);
     }
-    private OnTagTapedListener onTagTapedListener = null;
-    public void setOnTagTapedListener(OnTagTapedListener listener) {
-        onTagTapedListener = listener;
-    }
+    private final OnTagTappedListener onTagTapedListener = null;
 
     public interface OnTagEditedListener {
         void onTagEdited(String oldTag, String newTag);
@@ -106,9 +104,10 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         notifyDataSetChanged();
     }
 
-    class TagHolder extends RecyclerView.ViewHolder
-            implements View.OnClickListener, View.OnLongClickListener{
+    class TagHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+
         private final TextView textView;
+        private final ImageView closeButton;
         private final PopupMenu popup;
         private final CardView cardView;
         private String tagName;
@@ -118,10 +117,22 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
             super(view);
 
             textView = (TextView) view.findViewById(R.id.tag_text);
+            closeButton = (ImageView) view.findViewById(R.id.tagRemove);
             cardView = (CardView) view.findViewById(R.id.card_view);
 
             cardView.setOnClickListener(this);
-            cardView.setOnLongClickListener(this);
+
+            closeButton.setOnClickListener(v -> {
+                for(int i = 0; i < tagList.size(); i++) {
+                    if(tagList.get(i).equals(tagName)) {
+                        tagList.remove(i);
+                    }
+                }
+                notifyDataSetChanged();
+            });
+
+
+
 
             popup = new PopupMenu(context, view);
             MenuInflater inflater = popup.getMenuInflater();
@@ -178,12 +189,6 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
                     onTagTapedListener.onTagTaped(tagName);
                 }
             }
-        }
-
-        @Override
-        public boolean onLongClick(View view) {
-            popup.show();
-            return true;
         }
 
         private void showDeleteDialog() {
