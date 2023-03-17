@@ -30,10 +30,8 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
-                android:text="testtag"
                 android:textAlignment="center"
-                android:textColor="@color/textColor"
-                android:textStyle="bold"
+                android:textColor="@android:color/white"
                 card_view:layout_constraintBottom_toBottomOf="parent"
                 card_view:layout_constraintLeft_toLeftOf="parent"
                 card_view:layout_constraintTop_toTopOf="parent" />

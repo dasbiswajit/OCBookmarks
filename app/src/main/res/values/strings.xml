@@ -6,7 +6,7 @@
 
     <!-- persistend stuff -->
     <string name="action_change_login">Change Login</string>
-    <string name="tags">Tags</string>
+    <string name="tags">Tags:</string>
     <string name="bookmarks">Bookmarks</string>
     <string name="loginUserHint">Username</string>
     <string name="loginPasswordHint">Password</string>

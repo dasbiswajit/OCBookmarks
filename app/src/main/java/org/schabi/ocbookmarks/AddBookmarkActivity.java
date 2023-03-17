@@ -43,10 +43,11 @@ public class AddBookmarkActivity extends AppCompatActivity implements BookmarkLi
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         String tags = prefs.getString("pref_add_default_tags", getString(R.string.pref_add_default_tags_default));
 
-        ArrayList<String> list;
-        list = new ArrayList<String>();
+        ArrayList<String> list = new ArrayList<>();
         for (String s : tags.split(",")) {
-            list.add(String.valueOf(s));
+            if(!s.isBlank()) {
+                list.add(s);
+            }
         }
 
         EditBookmarkDialog bookmarkDialog = new EditBookmarkDialog();
