@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -47,6 +48,8 @@ public class LoginAcitivty extends AppCompatActivity {
     TextView errorView;
     View errorContainer;
 
+    ProgressBar mLoadingIcon;
+
     SharedPreferences sharedPrefs;
     String TAG = this.getClass().toString();
     Context mContext;
@@ -60,6 +63,7 @@ public class LoginAcitivty extends AppCompatActivity {
         ssoButton = findViewById(R.id.ssoButton);
         errorView = findViewById(R.id.loginErrorView);
         errorContainer = findViewById(R.id.errorContainer);
+        mLoadingIcon = findViewById(R.id.loadingIcon);
 
         sharedPrefs = getSharedPreferences(getPackageName(), Context.MODE_PRIVATE);
 
@@ -70,7 +74,6 @@ public class LoginAcitivty extends AppCompatActivity {
                 UiExceptionManager.showDialogForException(LoginAcitivty.this, e);
             }
         });
-
         checkIfSSOIsDone();
     }
 
@@ -96,6 +99,15 @@ public class LoginAcitivty extends AppCompatActivity {
         }
     }
 
+    private void setLoadingState(boolean isLoading) {
+        if(isLoading) {
+            mLoadingIcon.setVisibility(View.VISIBLE);
+            ssoButton.setVisibility(View.INVISIBLE);
+        } else {
+            mLoadingIcon.setVisibility(View.INVISIBLE);
+            ssoButton.setVisibility(View.VISIBLE);
+        }
+    }
 
     private void checkIfSSOIsDone() {
         try {
@@ -129,12 +141,14 @@ public class LoginAcitivty extends AppCompatActivity {
 
             OCBookmarksRestConnector connector = new OCBookmarksRestConnector(nextcloudAPI);
             try {
+                setLoadingState(true);
                 connector.testAPI();
                 return OK;
             } catch (RequestException re) {
                 if (BuildConfig.DEBUG) {
                     re.printStackTrace();
                 }
+                setLoadingState(false);
                 if(re.getError() == RequestException.ERROR.BOOKMARK_NOT_INSTALLED) {
                     return BOOKMARK_NOT_INSTALLED;
                 }
