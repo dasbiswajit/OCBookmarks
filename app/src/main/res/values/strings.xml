@@ -103,4 +103,9 @@
     <string name="about">About</string>
     <string name="pref_quickadd_default_tags_default">quickadd,</string>
     <string name="pref_add_default_tags_default" />
+    <string name="about_bookmarks">About Bookmarks</string>
+    <string name="source_code">Source Code</string>
+    <string name="license">License</string>
+    <string name="report_an_issue">Report an Issue</string>
+    <string name="contributor">Contributor:</string>
 </resources>

@@ -12,54 +12,128 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <ImageView
-            android:id="@+id/appIcon"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:layout_marginTop="32dp"
-            android:background="@drawable/shape"
-            android:padding="24dp"
-            android:src="@drawable/logo_bookmarks"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
         <TextView
             android:id="@+id/appName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/app_name_short"
+            android:layout_marginTop="16dp"
+            android:text="@string/about_bookmarks"
             android:textSize="24sp"
-            app:layout_constraintEnd_toEndOf="@+id/appIcon"
-            app:layout_constraintStart_toStartOf="@+id/appIcon"
-            app:layout_constraintTop_toBottomOf="@+id/appIcon" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/sourcecode"
+            android:layout_width="196dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/shape"
+            android:gravity="center_vertical"
+            android:padding="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/appName">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_weight="0"
+                android:src="@drawable/ic_about"
+                app:tint="@android:color/white" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/source_code"
+                android:textColor="@android:color/white" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/maintainer_license"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/shape"
+            android:gravity="center_vertical"
+            android:padding="12dp"
+            app:layout_constraintEnd_toEndOf="@+id/issues"
+            app:layout_constraintStart_toStartOf="@+id/issues"
+            app:layout_constraintTop_toBottomOf="@+id/issues">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_weight="0"
+                android:src="@drawable/ic_about"
+                app:tint="@android:color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/license"
+                android:textColor="@android:color/white" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/issues"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/shape"
+            android:gravity="center_vertical"
+            android:padding="12dp"
+            app:layout_constraintEnd_toEndOf="@+id/sourcecode"
+            app:layout_constraintStart_toStartOf="@+id/sourcecode"
+            app:layout_constraintTop_toBottomOf="@+id/sourcecode">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="32dp"
+                android:layout_weight="0"
+                android:src="@drawable/ic_about"
+                app:tint="@android:color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/report_an_issue"
+                android:textColor="@android:color/white" />
+
+        </LinearLayout>
 
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginStart="32dp"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="16dp"
             android:layout_marginEnd="32dp"
             android:layout_marginBottom="16dp"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/appName">>
+            app:layout_constraintTop_toBottomOf="@+id/maintainer_license">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" >
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/textviewContributorTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="8dp"
-                    android:text="Contributor:"
+                    android:text="@string/contributor"
                     android:textAlignment="center"
                     android:textColor="@color/textColor"
                     android:textSize="24sp"
@@ -75,8 +149,8 @@
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:layout_weight="0"
-                        app:tint="@color/iconColor"
-                        android:src="@drawable/ic_person_outline" />
+                        android:src="@drawable/ic_person_outline"
+                        app:tint="@color/iconColor" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -91,8 +165,8 @@
                         android:layout_gravity="end"
                         android:layout_weight="0"
                         android:padding="4dp"
-                        app:tint="@color/iconColor"
-                        android:src="@drawable/ic_mark_github" />
+                        android:src="@drawable/ic_mark_github"
+                        app:tint="@color/iconColor" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -105,8 +179,8 @@
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:layout_weight="0"
-                        app:tint="@color/iconColor"
-                        android:src="@drawable/ic_person_outline" />
+                        android:src="@drawable/ic_person_outline"
+                        app:tint="@color/iconColor" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -121,8 +195,8 @@
                         android:layout_gravity="end"
                         android:layout_weight="0"
                         android:padding="4dp"
-                        app:tint="@color/iconColor"
-                        android:src="@drawable/ic_mark_github" />
+                        android:src="@drawable/ic_mark_github"
+                        app:tint="@color/iconColor" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -135,8 +209,8 @@
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:layout_weight="0"
-                        app:tint="@color/iconColor"
-                        android:src="@drawable/ic_person_outline" />
+                        android:src="@drawable/ic_person_outline"
+                        app:tint="@color/iconColor" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -151,8 +225,8 @@
                         android:layout_gravity="end"
                         android:layout_weight="0"
                         android:padding="4dp"
-                        app:tint="@color/iconColor"
-                        android:src="@drawable/ic_mark_github" />
+                        android:src="@drawable/ic_mark_github"
+                        app:tint="@color/iconColor" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -165,8 +239,8 @@
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:layout_weight="0"
-                        app:tint="@color/iconColor"
-                        android:src="@drawable/ic_person_outline" />
+                        android:src="@drawable/ic_person_outline"
+                        app:tint="@color/iconColor" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -181,92 +255,10 @@
                         android:layout_gravity="end"
                         android:layout_weight="0"
                         android:padding="4dp"
-                        app:tint="@color/iconColor"
-                        android:src="@drawable/ic_mark_github" />
+                        android:src="@drawable/ic_mark_github"
+                        app:tint="@color/iconColor" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/sourcecode"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_marginTop="32dp"
-                    android:layout_marginEnd="24dp"
-                    android:background="@drawable/shape"
-                    android:gravity="center_vertical"
-                    android:padding="12dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_weight="0"
-                        android:src="@drawable/ic_about"
-                        app:tint="@android:color/white" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_margin="8dp"
-                        android:layout_weight="1"
-                        android:text="Source Code"
-                        android:textColor="@android:color/white" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/issues"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_marginTop="24dp"
-                    android:layout_marginEnd="24dp"
-                    android:background="@drawable/shape"
-                    android:gravity="center_vertical"
-                    android:padding="12dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_weight="0"
-                        android:src="@drawable/ic_about"
-                        app:tint="@android:color/white" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_margin="8dp"
-                        android:layout_weight="1"
-                        android:text="Report an Issue"
-                        android:textColor="@android:color/white" />
-
-                </LinearLayout>
-                <LinearLayout
-                    android:id="@+id/maintainer_license"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_marginTop="24dp"
-                    android:layout_marginEnd="24dp"
-                    android:background="@drawable/shape"
-                    android:gravity="center_vertical"
-                    android:padding="12dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_weight="0"
-                        android:src="@drawable/ic_about"
-                        app:tint="@android:color/white" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_margin="8dp"
-                        android:layout_weight="1"
-                        android:text="License"
-                        android:textColor="@android:color/white" />
-
-                </LinearLayout>
             </LinearLayout>
         </ScrollView>
 
