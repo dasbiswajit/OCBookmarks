@@ -249,10 +249,6 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupBookmarkFragmentListener() {
 
-        /*FragmentManager fm = getSupportFragmentManager();
-        fm.beginTransaction()
-                .add(R.id.container, mBookmarkFragment)
-                .commit();*/
         setFragment(mBookmarkFragment);
 
         mBookmarkFragment.setOnRequestReloadListener(new OnRequestReloadListener() {
@@ -350,7 +346,11 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        mBookmarkFragment.onBackHandled();
+        if (mBookmarkFragment.isVisible()) {
+            mBookmarkFragment.onBackHandled();
+        } else {
+            setFragment(mBookmarkFragment);
+        }
     }
 
 
