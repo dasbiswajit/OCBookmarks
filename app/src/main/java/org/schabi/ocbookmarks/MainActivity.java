@@ -368,10 +368,8 @@ public class MainActivity extends AppCompatActivity {
             Log.e(TAG, "Done!");
 
             View headerView = navigationview.getHeaderView(0);
-            TextView userTextView= (TextView)headerView.findViewById(R.id.userTextView);
-            TextView urlTextView= (TextView)headerView.findViewById(R.id.urlTextView);
-            urlTextView.setText(ssoa.url);
-            userTextView.setText(ssoa.name);
+            TextView userTextView= (TextView)headerView.findViewById(R.id.usernameTextView);
+            userTextView.setText(ssoa.userId);
             reloadData();
 
         } catch (NextcloudFilesAppAccountNotFoundException e) {
