@@ -5,7 +5,8 @@
     android:layout_height="wrap_content"
     android:clickable="true"
     android:longClickable="true"
-    android:background="?attr/selectableItemBackground">
+    android:background="?attr/selectableItemBackground"
+    android:focusable="true">
 
     <ImageView
         android:id="@+id/site_icon"
@@ -20,7 +21,6 @@
         android:id="@+id/item_name_and_size"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_toRightOf="@id/site_icon"
         android:layout_toEndOf="@id/site_icon"
         android:layout_centerVertical="true"
         android:orientation="vertical">
@@ -41,7 +41,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="6dp"
-            android:text="https://example.org"
             android:textSize="12sp"/>
 
     </LinearLayout>

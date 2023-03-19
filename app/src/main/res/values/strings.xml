@@ -67,7 +67,7 @@
     <string name="nav_open">Open Drawer</string>
     <string name="nav_close">Close Drawer</string>
     <string name="login_error_no_bookmarks_api">Bookmark-App not installed in the selected server.</string>
-    <string name="search_in_all">Search...</string>
+    <string name="search_in_all">Search…</string>
     <string name="search_active">Searching:</string>
     <string name="title_activity_settings">SettingsActivity</string>
 
@@ -108,4 +108,7 @@
     <string name="license">License</string>
     <string name="report_an_issue">Report an Issue</string>
     <string name="contributor">Contributor:</string>
+    <string name="login_welcome">Welcome to Bookmarks</string>
+    <string name="login_error_failed">Login Failed</string>
+    <string name="add_bookmark_title">Adding...</string>
 </resources>

@@ -17,6 +17,7 @@
         android:background="@drawable/shape"
         android:gravity="center_vertical"
         android:minHeight="?attr/actionBarSize"
+        android:paddingStart="4dp"
         android:paddingEnd="4dp"
         android:theme="@style/ThemeOverlay.AppCompat.ActionBar"
         app:popupTheme="@style/ThemeOverlay.AppCompat.ActionBar">
@@ -33,7 +34,8 @@
         android:layout_marginEnd="16dp"
         android:hint="@string/bookmark_url_hint"
         android:inputType="textUri"
-        android:minHeight="48dp" />
+        android:minHeight="48dp"
+        android:importantForAutofill="no" />
 
     <EditText
         android:id="@+id/titleInput"
@@ -44,7 +46,9 @@
         android:layout_alignEnd="@+id/urlInput"
         android:layout_marginTop="12dp"
         android:hint="@string/bookmark_title_hint"
-        android:minHeight="48dp" />
+        android:minHeight="48dp"
+        android:importantForAutofill="no"
+        android:inputType="text" />
 
     <EditText
         android:id="@+id/descriptionInput"
@@ -55,7 +59,9 @@
         android:layout_alignEnd="@+id/titleInput"
         android:layout_marginTop="12dp"
         android:hint="@string/bookmark_description_hint"
-        android:minHeight="48dp" />
+        android:minHeight="48dp"
+        android:importantForAutofill="no"
+        android:inputType="text" />
 
 
     <TextView

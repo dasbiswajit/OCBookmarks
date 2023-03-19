@@ -28,7 +28,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:text="Welcome to Bookmarks"
+        android:text="@string/login_welcome"
         android:textColor="@color/textColor"
         android:textSize="24sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -79,7 +79,7 @@
             android:layout_marginStart="96dp"
             android:layout_marginTop="8dp"
             android:layout_marginEnd="96dp"
-            android:text="Login Failed"
+            android:text="@string/login_error_failed"
             android:textAlignment="center"
             android:visibility="visible" />
     </LinearLayout>

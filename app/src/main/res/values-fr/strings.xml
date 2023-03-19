@@ -2,7 +2,7 @@
     <!-- owncloud/nextcloud -->
     <string name="app_name">Nextcloud Bookmarks</string>
     <string name="app_name_short">Signets</string>
-    <string name="oc_bookmark_login"></string>
+    <string name="oc_bookmark_login" />
 
     <!-- persistend stuff -->
     <string name="action_change_login">Changer l\'Identifiant</string>
@@ -10,7 +10,7 @@
     <string name="bookmarks">Marque-pages</string>
     <string name="loginUserHint">Nom d\'utilisateur</string>
     <string name="loginPasswordHint">Mot de passe</string>
-    <string name="loginUrlHint">Adresse du serveur https://&#8230;</string>
+    <string name="loginUrlHint">Adresse du serveur https://…</string>
     <string name="connect">Connexion</string>
     <string name="connect_sso">Authentification unique Nextcloud (SSO)</string>
     <string name="login_manual">Connexion</string>
@@ -39,7 +39,6 @@
     <string name="bookmark_saved">Marque-page sauvegardé</string>
     <string name="reload_icons">Recharger les Icônes</string>
     <!--TODO: translate-->
-    <string name="backup_data">Backup Bookmarks to File</string>
     <string name="connectino_failed">La connexion a échoué</string>
     <string name="content_desc_tap_to_refresh">Tapoter pour rafraîchir</string>
 
@@ -67,7 +66,5 @@
 
     <!-- backup result messages -->
     <!--TODO: translate-->
-    <string name="backup_successful">Bookmarks backed up to %1s</string>
-    <string name="backup_failed">Failed to create backup of bookmarks</string>
     <string name="new_tag">Nouveau tag</string>
 </resources>
