@@ -67,6 +67,11 @@ android {
     lint {
         disable 'MissingTranslation'
     }
+
+    lintOptions {
+        abortOnError true
+        ignoreWarnings false
+    }
 }
 
 dependencies {
