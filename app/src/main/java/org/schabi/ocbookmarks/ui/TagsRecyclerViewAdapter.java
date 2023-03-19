@@ -94,7 +94,7 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
 
     public void addTag(String tagName) {
         tagList.add(tagName);
-        notifyDataSetChanged();
+        notifyItemInserted(getItemCount());
     }
 
     class TagHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
@@ -116,12 +116,9 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
             cardView.setOnClickListener(this);
 
             closeButton.setOnClickListener(v -> {
-                for(int i = 0; i < tagList.size(); i++) {
-                    if(tagList.get(i).equals(tagName)) {
-                        tagList.remove(i);
-                    }
-                }
-                notifyDataSetChanged();
+                int index = tagList.indexOf(tagName);
+                tagList.remove(index);
+                notifyItemRemoved(index);
             });
 
 

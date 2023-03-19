@@ -15,7 +15,7 @@
         android:layout_marginTop="128dp"
         android:focusable="true"
         android:focusableInTouchMode="true"
-        android:tint="@color/iconColor"
+        app:tint="@color/iconColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"

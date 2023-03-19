@@ -116,21 +116,23 @@ public class EditBookmarkDialog {
         RecyclerView recyclerView = (RecyclerView) view.findViewById(R.id.tag_recycler_view);
         mAdapter = new TagsRecyclerViewAdapter(context, mTagList);
         mAdapter.setOnTagDeletedListener(tag -> {
+            int location = mTagList.indexOf(tag);
             mTagList.remove(tag);
-            mAdapter.notifyDataSetChanged();
+            mAdapter.notifyItemRemoved(location);
         });
         mAdapter.setOnTagEditedListener((oldTag, newTag) -> {
             if(newTag.isEmpty()) {
+                int location = mTagList.indexOf(oldTag);
                 mTagList.remove(oldTag);
-                mAdapter.notifyDataSetChanged();
+                mAdapter.notifyItemRemoved(location);
             }
 
-            if (newTag != oldTag) {
+            if (!newTag.equals(oldTag)) {
                 int oldTagPos = mTagList.indexOf(oldTag);
                 if (oldTagPos >= 0) {
-                    mTagList.set(mTagList.indexOf(oldTag), newTag);
+                    mTagList.set(oldTagPos, newTag);
+                    mAdapter.notifyItemChanged(oldTagPos);
                 }
-                mAdapter.notifyDataSetChanged();
             }
         });
         recyclerView.setAdapter(mAdapter);
