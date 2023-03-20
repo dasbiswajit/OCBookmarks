@@ -111,4 +111,5 @@
     <string name="login_welcome">Welcome to Bookmarks</string>
     <string name="login_error_failed">Login Failed</string>
     <string name="add_bookmark_title">Adding...</string>
+    <string name="login_logo_imagedescription">Bookmarks App Logo</string>
 </resources>

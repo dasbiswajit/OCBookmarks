@@ -169,6 +169,7 @@ public class MainActivity extends AppCompatActivity {
 
         accountSwitcher.setOnClickListener( v -> {
             try {
+                SSOUtil.invalidateAPICache();
                 AccountImporter.pickNewAccount(MainActivity.this);
             } catch (NextcloudFilesAppNotInstalledException | AndroidGetAccountsPermissionNotGranted e) {
                 e.printStackTrace();
