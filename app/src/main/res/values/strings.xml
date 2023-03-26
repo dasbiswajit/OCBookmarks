@@ -5,7 +5,7 @@
     <string name="oc_bookmark_login"></string>
 
     <!-- persistend stuff -->
-    <string name="action_change_login">Change login</string>
+    <string name="action_change_login">Change Login</string>
     <string name="tags">Tags</string>
     <string name="bookmarks">Bookmarks</string>
     <string name="loginUserHint">Username</string>
@@ -24,7 +24,7 @@
     <string name="bookmark_description_hint">Description</string>
     <string name="edit_tag">Edit tag</string>
     <string name="cancel">Cancel</string>
-    <string name="add_tags">Add tags</string>
+    <string name="add_tags">Add tags:</string>
     <string name="sure_to_delete_tag">Delete this tag?</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
@@ -67,4 +67,49 @@
     <string name="nav_open">Open Drawer</string>
     <string name="nav_close">Close Drawer</string>
     <string name="login_error_no_bookmarks_api">Bookmarks App not installed in the selected server.</string>
+    <string name="search_in_all">Search…</string>
+    <string name="search_active">Searching:</string>
+    <string name="title_activity_settings">SettingsActivity</string>
+
+    <!-- Preference Titles -->
+    <string name="messages_header">Messages</string>
+    <string name="sync_header">Sync</string>
+
+    <!-- Messages Preferences -->
+    <string name="signature_title">Your signature</string>
+    <string name="reply_title">Default reply action</string>
+
+    <!-- Sync Preferences -->
+    <string name="sync_title">Sync email periodically</string>
+    <string name="attachment_title">Download incoming attachments</string>
+    <string name="attachment_summary_on">Automatically download attachments for incoming emails
+    </string>
+    <string name="attachment_summary_off">Only download attachments when manually requested</string>
+    <string name="preference_add">Defaults for Add-Share</string>
+    <string name="pref_add_default_tags_title">Default Tags</string>
+    <string name="pref_add_default_tags_summary">Comma Separated Tags</string>
+    <string name="pref_add_default_folder_title">Default Folder</string>
+    <string name="preference_quickadd">Defaults for Quickadd-Share</string>
+    <string name="pref_quickadd_default_tags_title">Default Tags</string>
+    <string name="pref_quickadd_default_tags_summary">Comma Separated Tags</string>
+    <string name="pref_quickadd_default_folder_title">Default Folder</string>
+    <string name="title_activity_contributor">ContributorActivity</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+
+    <string name="about">About</string>
+    <string name="pref_quickadd_default_tags_default">quickadd,</string>
+    <string name="pref_add_default_tags_default" />
+    <string name="about_bookmarks">About Bookmarks</string>
+    <string name="source_code">Source Code</string>
+    <string name="license">License</string>
+    <string name="report_an_issue">Report an Issue</string>
+    <string name="contributor">Contributor:</string>
+    <string name="login_welcome">Welcome to Bookmarks</string>
+    <string name="login_error_failed">Login Failed</string>
+    <string name="add_bookmark_title">Adding...</string>
+    <string name="login_logo_imagedescription">Bookmarks App Logo</string>
 </resources>

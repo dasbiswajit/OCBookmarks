@@ -18,10 +18,12 @@
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nvView"
+        style="@style/NavigationView"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
         app:headerLayout="@layout/fragment_drawer"
+        app:itemShapeAppearanceOverlay="@style/NavigationViewSelectedShape"
         app:menu="@menu/navigation_menu" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

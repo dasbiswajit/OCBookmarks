@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.app.Activity;
 
@@ -25,18 +26,15 @@ import java.util.ArrayList;
  */
 
 public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    ArrayList<String> tagList = new ArrayList<>();
+
+    ArrayList<String> tagList;
     Activity context;
     LayoutInflater inflater;
-    boolean addTagMode = false;
 
-    public interface OnTagTapedListener {
-        void onTagTaped(String tag);
+    public interface OnTagTappedListener {
+        void onTagTapped(String tag);
     }
-    private OnTagTapedListener onTagTapedListener = null;
-    public void setOnTagTapedListener(OnTagTapedListener listener) {
-        onTagTapedListener = listener;
-    }
+    private final OnTagTappedListener onTagTapedListener = null;
 
     public interface OnTagEditedListener {
         void onTagEdited(String oldTag, String newTag);
@@ -54,8 +52,7 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         onTagDeletedListener = listener;
     }
 
-    public TagsRecyclerViewAdapter(Activity acitivty, boolean addTagMode, ArrayList<String> list) {
-        this.addTagMode = addTagMode;
+    public TagsRecyclerViewAdapter(Activity acitivty, ArrayList<String> list) {
         this.context = acitivty;
         inflater = LayoutInflater.from(context);
         tagList = list;
@@ -66,10 +63,8 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         switch (viewType) {
             case 0:
                 return new TagHolder(inflater.inflate(R.layout.tag_list_item, parent, false));
-            case 1:
-                return new AddTagHolder(inflater.inflate(R.layout.add_tag_list_item, parent, false));
             case 2:
-                return new FooderTagHolder(inflater.inflate(R.layout.fooder_tag_list_item, parent, false));
+                return new FolderTagHolder(inflater.inflate(R.layout.fooder_tag_list_item, parent, false));
             default:
                 return null;
         }
@@ -88,27 +83,24 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         if(position < tagList.size()) {
             return 0;
         } else {
-            if(addTagMode) {
-                return 1;
-            } else {
-                return 2;
-            }
+            return 2;
         }
     }
 
     @Override
     public int getItemCount() {
-        return tagList.size() + 1;
+        return tagList.size();
     }
 
     public void addTag(String tagName) {
         tagList.add(tagName);
-        notifyDataSetChanged();
+        notifyItemInserted(getItemCount());
     }
 
-    class TagHolder extends RecyclerView.ViewHolder
-            implements View.OnClickListener, View.OnLongClickListener{
+    class TagHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+
         private final TextView textView;
+        private final ImageView closeButton;
         private final PopupMenu popup;
         private final CardView cardView;
         private String tagName;
@@ -118,10 +110,19 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
             super(view);
 
             textView = (TextView) view.findViewById(R.id.tag_text);
+            closeButton = (ImageView) view.findViewById(R.id.tagRemove);
             cardView = (CardView) view.findViewById(R.id.card_view);
 
             cardView.setOnClickListener(this);
-            cardView.setOnLongClickListener(this);
+
+            closeButton.setOnClickListener(v -> {
+                int index = tagList.indexOf(tagName);
+                tagList.remove(index);
+                notifyItemRemoved(index);
+            });
+
+
+
 
             popup = new PopupMenu(context, view);
             MenuInflater inflater = popup.getMenuInflater();
@@ -149,12 +150,8 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
                             showEditDialog();
                             return true;
                         case R.id.delete_menu:
-                            if(!addTagMode) {
-                                showDeleteDialog();
-                            } else {
-                                notifyDataSetChanged();
-                                onTagDeletedListener.onTagDeleted(tagName);
-                            }
+                            notifyDataSetChanged();
+                            onTagDeletedListener.onTagDeleted(tagName);
                             return true;
                     }
 
@@ -171,19 +168,7 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
 
         @Override
         public void onClick(View view) {
-            if(addTagMode) {
-                showEditDialog();
-            } else {
-                if (onTagTapedListener != null) {
-                    onTagTapedListener.onTagTaped(tagName);
-                }
-            }
-        }
-
-        @Override
-        public boolean onLongClick(View view) {
-            popup.show();
-            return true;
+            showEditDialog();
         }
 
         private void showDeleteDialog() {
@@ -242,41 +227,8 @@ public class TagsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.V
         }
     }
 
-    class AddTagHolder extends RecyclerView.ViewHolder
-            implements View.OnClickListener {
-
-        public AddTagHolder(View view) {
-            super(view);
-            CardView cardView = (CardView) view.findViewById(R.id.card_view);
-            cardView.setOnClickListener(this);
-        }
-
-        @Override
-        public void onClick(View view) {
-            final EditText editText = new EditText(context);
-            AlertDialog dialog = new AlertDialog.Builder(context)
-                    .setTitle(R.string.new_tag)
-                    .setView(editText)
-                    .setPositiveButton(R.string.save, new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which) {
-                            addTag(editText.getText().toString());
-                        }
-                    })
-                    .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which) {
-                            dialog.dismiss();
-                        }
-                    }).show();
-            dialog.getWindow().setSoftInputMode(
-                    WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
-            dialog.show();
-        }
-    }
-
-    class FooderTagHolder extends RecyclerView.ViewHolder {
-        public FooderTagHolder(View view) {
+    class FolderTagHolder extends RecyclerView.ViewHolder {
+        public FolderTagHolder(View view) {
             super(view);
         }
     }

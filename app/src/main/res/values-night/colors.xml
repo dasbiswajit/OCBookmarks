@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--             - NextCloud colors -     -->
+    <color name="colorPrimary">#0082c9</color>
+    <color name="colorAccent">#006FAC</color>
+
+
+    <!-- edit text dialog -->
+    <color name="editTitlebarTextColor">#ffffff</color>
+
+
+
+    <color name="appbar">#121212</color>
+    <color name="textColor">#FFFFFF</color>
+    <color name="subtextColor">#FFFFFF</color>
+    <color name="iconColor">#FFFFFF</color>
+
+</resources>

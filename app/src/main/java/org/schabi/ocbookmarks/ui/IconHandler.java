@@ -5,9 +5,14 @@ import static org.schabi.ocbookmarks.R.drawable.*;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.drawable.Drawable;
 import android.os.AsyncTask;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.widget.ImageView;
+
+import androidx.appcompat.content.res.AppCompatResources;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -22,6 +27,8 @@ import java.io.FileOutputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Created by the-scrabi on 16.06.17.
@@ -38,93 +45,89 @@ public class IconHandler {
     public void loadIcon(final ImageView imageView, final Bookmark bookmark) {
 
         if(siteHasNoIcon(bookmark)) {
-            Bitmap icon = BitmapFactory.decodeResource(context.getResources(),
-                    ic_globe);
-            imageView.setImageBitmap(icon);
+            Drawable drawable = AppCompatResources.getDrawable(context, ic_round_bookmarks);
+            imageView.setImageDrawable(drawable);
             return;
         }
 
-        Bitmap icon = loadIcon(bookmark);
-        if(icon != null) {
-
-            imageView.setImageBitmap(icon);
+        Bitmap cache = loadIcon(bookmark);
+        if(cache != null) {
+            imageView.setImageBitmap(cache);
             return;
         }
 
-        AsyncTask<Void, Void, Bitmap> loadTask = new AsyncTask<Void, Void, Bitmap>() {
-            @Override
-            protected Bitmap doInBackground(Void... params) {
-                HttpURLConnection connection = null;
-                BufferedReader in = null;
-                try {
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Handler handler = new Handler(Looper.getMainLooper());
 
-                    // get icon url
-                    URL url = new URL(bookmark.getUrl());
-                    connection = (HttpURLConnection) url.openConnection();
+        executor.execute(() -> {
+
+            HttpURLConnection connection = null;
+            BufferedReader in = null;
+            Bitmap loadedIcon = null;
+            try {
+
+                // get icon url
+                URL url = new URL(bookmark.getUrl());
+                connection = (HttpURLConnection) url.openConnection();
+                connection.setRequestMethod("GET");
+                in = new BufferedReader(
+                        new InputStreamReader(connection.getInputStream()));
+
+                StringBuilder res = new StringBuilder();
+                String inputLine;
+                while ((inputLine = in.readLine()) != null) {
+                    res.append(inputLine);
+                }
+                in.close();
+
+                Document doc = Jsoup.parse(res.toString(), bookmark.getUrl());
+                Element link = null;
+                // try to get highres firs
+                link = doc.select("link[rel*=\"apple-touch-icon\"]").first();
+                if (link == null) {
+                    link = doc.select("link[rel*=\"icon\"]").first();
+                }
+
+                if (link != null) {
+
+                    // get icon
+                    String iconUrl = link.attr("abs:href");
+
+                    // fix icon url for certain sites
+                    // ---------------------------------
+                    iconUrl = iconUrl.replace("google.com", "www.google.com");
+                    // ---------------------------------
+
+                    URL iUrl = new URL(iconUrl);
+                    connection = (HttpURLConnection) iUrl.openConnection();
                     connection.setRequestMethod("GET");
-                    in = new BufferedReader(
-                            new InputStreamReader(connection.getInputStream()));
+                    loadedIcon = BitmapFactory.decodeStream(connection.getInputStream());
+                } else {
+                    Log.d("IconHandler", "Nothing found for: " + bookmark.getUrl());
+                }
 
-                    StringBuilder res = new StringBuilder();
-                    String inputLine;
-                    while ((inputLine = in.readLine()) != null) {
-                        res.append(inputLine);
+            } catch (Exception e) {
+                if(BuildConfig.DEBUG) e.printStackTrace();
+            } finally {
+                try {
+                    if (in != null) {
+                        in.close();
                     }
-                    in.close();
-
-                    Document doc = Jsoup.parse(res.toString(), bookmark.getUrl());
-                    Element link = null;
-                    // try to get highres firs
-                    link = doc.select("link[rel*=\"apple-touch-icon\"]").first();
-                    if (link == null) {
-                        link = doc.select("link[rel*=\"icon\"]").first();
-                    }
-
-                    if (link != null) {
-
-                        // get icon
-                        String iconUrl = link.attr("abs:href");
-
-                        // fix icon url for certain sites
-                        // ---------------------------------
-                        iconUrl = iconUrl.replace("google.com", "www.google.com");
-                        // ---------------------------------
-
-                        URL iUrl = new URL(iconUrl);
-                        connection = (HttpURLConnection) iUrl.openConnection();
-                        connection.setRequestMethod("GET");
-                        Bitmap icon = BitmapFactory.decodeStream(connection.getInputStream());
-                        return icon;
-                    } else {
-                        Log.d("IconHandler", "Nothing found for: " + bookmark.getUrl());
-                    }
-
-                    return null;
                 } catch (Exception e) {
                     if(BuildConfig.DEBUG) e.printStackTrace();
-                    return null;
-                } finally {
-                    try {
-                        if (in != null) {
-                            in.close();
-                        }
-                    } catch (Exception e) {
-                        if(BuildConfig.DEBUG) e.printStackTrace();
-                    }
                 }
             }
 
-            @Override
-            protected void onPostExecute(Bitmap result) {
-                if(result == null) {
+            final Bitmap finalLoadedIcon = loadedIcon;
+            handler.post(() -> {
+                if(finalLoadedIcon == null) {
                     setSiteHasNoIcon(bookmark);
                 } else {
-                    storeIcon(bookmark, result);
+                    storeIcon(bookmark, finalLoadedIcon);
                 }
-                imageView.setImageBitmap(result);
-            }
-        }.execute();
-
+                imageView.setImageBitmap(finalLoadedIcon);
+            });
+        });
     }
 
     private Bitmap loadIcon(Bookmark bookmark) {

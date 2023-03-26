@@ -1,14 +1,17 @@
 package org.schabi.ocbookmarks;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -17,16 +20,18 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
+import androidx.appcompat.widget.SearchView;
+import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
-import com.google.android.material.navigation.NavigationView.OnNavigationItemSelectedListener;
 import com.nextcloud.android.sso.AccountImporter;
 import com.nextcloud.android.sso.BuildConfig;
 import com.nextcloud.android.sso.api.NextcloudAPI;
+import com.nextcloud.android.sso.exceptions.AccountImportCancelledException;
 import com.nextcloud.android.sso.exceptions.AndroidGetAccountsPermissionNotGranted;
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException;
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppNotInstalledException;
@@ -41,11 +46,12 @@ import org.json.JSONException;
 import org.schabi.ocbookmarks.REST.model.Bookmark;
 import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
 import org.schabi.ocbookmarks.REST.model.Folder;
-import org.schabi.ocbookmarks.api.LoginData;
 import org.schabi.ocbookmarks.api.SSOUtil;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 import org.schabi.ocbookmarks.listener.OnRequestReloadListener;
+import org.schabi.ocbookmarks.ui.AboutFragment;
 import org.schabi.ocbookmarks.ui.IconHandler;
+import org.schabi.ocbookmarks.ui.SettingsFragment;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -56,6 +62,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 
 public class MainActivity extends AppCompatActivity {
@@ -64,17 +72,21 @@ public class MainActivity extends AppCompatActivity {
     private static final String DATA_BACKUP_FILE_NAME = "data-backup.json";
     private static final int TAGLIST_MIN_ID = 10;
 
-
-    private Toolbar mToolbar;
-
     private NextcloudAPI mNextcloudAPI = null;
 
-    private static final String BOOKMARK_FRAGMENT = "bookmark_fragment";
     private BookmarkFragment mBookmarkFragment = null;
     private ProgressBar mainProgressBar;
 
     private NavigationView navigationview;
     private DrawerLayout drawerLayout;
+
+    private LinearLayout normalToolbar;
+    private LinearLayout searchToolbar;
+    private TextView searchButton;
+    private ImageButton backButton;
+    private SearchView searchBar;
+    private ImageButton menuButton;
+    private ImageButton accountSwitcher;
 
     private static final String TAG = MainActivity.class.toString();
 
@@ -90,26 +102,79 @@ public class MainActivity extends AppCompatActivity {
         navigationview.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
 
-            if(id >= TAGLIST_MIN_ID) {
+            if(id == R.id.settings_activity) {
+                setFragment(new SettingsFragment());
+            } else if(id == R.id.about_activity) {
+                setFragment(new AboutFragment());
+            } else if(id >= TAGLIST_MIN_ID) {
+                setFragment(mBookmarkFragment);
                 String tag = item.getTitle().toString();
                 mBookmarkFragment.showByTag(tag);
             } else {
+                setFragment(mBookmarkFragment);
                 mBookmarkFragment.releaseTag();
             }
             drawerLayout.closeDrawer(this.navigationview);
             return true;
         });
 
-        mToolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(mToolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setHomeButtonEnabled(true);
-
         ActionBarDrawerToggle drawerToggle = new ActionBarDrawerToggle(this, drawerLayout, R.string.nav_open, R.string.nav_close);
         drawerLayout.addDrawerListener(drawerToggle);
         drawerToggle.syncState();
 
+        normalToolbar =  findViewById(R.id.normalToolbar);
+        searchToolbar =  findViewById(R.id.searchToolbar);
+        searchButton = findViewById(R.id.search_text);
+        backButton = findViewById(R.id.backButton);
+        searchBar = findViewById(R.id.searchbar);
+        menuButton = findViewById(R.id.menu_button);
+        accountSwitcher = findViewById(R.id.accountSwitcher);
 
+        searchButton.setOnClickListener(v -> {
+            searchToolbar.setVisibility(View.VISIBLE);
+            normalToolbar.setVisibility(View.GONE);
+            searchBar.setIconified(false);
+        });
+
+        backButton.setOnClickListener(v->{
+            searchToolbar.setVisibility(View.GONE);
+            normalToolbar.setVisibility(View.VISIBLE);
+        });
+
+        menuButton.setOnClickListener(v->{
+            drawerLayout.openDrawer(GravityCompat.START);
+        });
+
+        searchBar.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                searchBookmarks(query);
+                searchToolbar.setVisibility(View.GONE);
+                normalToolbar.setVisibility(View.VISIBLE);
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                searchBookmarks(newText);
+                return false;
+            }
+        });
+        searchBar.setOnCloseListener(() -> {
+            searchToolbar.setVisibility(View.GONE);
+            normalToolbar.setVisibility(View.VISIBLE);
+            return false;
+        });
+
+
+        accountSwitcher.setOnClickListener( v -> {
+            try {
+                SSOUtil.invalidateAPICache();
+                AccountImporter.pickNewAccount(MainActivity.this);
+            } catch (NextcloudFilesAppNotInstalledException | AndroidGetAccountsPermissionNotGranted e) {
+                e.printStackTrace();
+            }
+        });
 
 
         FloatingActionButton fab = findViewById(R.id.fab);
@@ -140,26 +205,52 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    public void onRestoreInstanceState(Bundle inState) {
-        super.onRestoreInstanceState(inState);
-        FragmentManager fm = getSupportFragmentManager();
-        mBookmarkFragment = (BookmarkFragment) fm.getFragment(inState, BOOKMARK_FRAGMENT);
-        setupBookmarkFragmentListener();
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        try {
+            AccountImporter.onActivityResult(requestCode, resultCode, data, this, (account) -> {
+                SingleAccountHelper.setCurrentAccount(this.getApplicationContext(), account.name);
+                mBookmarkFragment = new BookmarkFragment();
+                mNextcloudAPI = null;
+                setupBookmarkFragmentListener();
+                prepareSSO();
+            });
+        } catch (AccountImportCancelledException e) {
+            Log.i("log", "Account import has been canceled.");
+        }
     }
 
     @Override
-    public void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        FragmentManager fm = getSupportFragmentManager();
-        fm.putFragment(outState, BOOKMARK_FRAGMENT, mBookmarkFragment);
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        AccountImporter.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
     }
 
-    private void setupBookmarkFragmentListener() {
+    private void setFragment(Fragment fragment) {
+
+        if(!fragment.getClass().equals(BookmarkFragment.class)) {
+            normalToolbar.setVisibility(View.VISIBLE);
+            searchToolbar.setVisibility(View.GONE);
+            findViewById(R.id.search_text).setVisibility(View.INVISIBLE);
+            findViewById(R.id.fab).setVisibility(View.INVISIBLE);
+        } else {
+            normalToolbar.setVisibility(View.VISIBLE);
+            findViewById(R.id.search_text).setVisibility(View.VISIBLE);
+            findViewById(R.id.fab).setVisibility(View.VISIBLE);
+        }
+
 
         FragmentManager fm = getSupportFragmentManager();
         fm.beginTransaction()
-                .add(R.id.container, mBookmarkFragment)
+                .replace(R.id.container, fragment)
                 .commit();
+    }
+
+
+    private void setupBookmarkFragmentListener() {
+
+        setFragment(mBookmarkFragment);
 
         mBookmarkFragment.setOnRequestReloadListener(new OnRequestReloadListener() {
             @Override
@@ -177,65 +268,75 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void deleteBookmark(final Bookmark bookmark) {
                 setRefreshing(true);
-                new AsyncTask<Void, Void, String>() {
-                    @Override
-                    protected String doInBackground(Void... params) {
-                        OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
-                        try {
-                            connector.deleteBookmark(bookmark);
-                        } catch (Exception e) {
-                            return getString(R.string.could_not_delete_bookmark);
-                        }
-                        return null;
-                    }
 
-                    @Override
-                    protected void onPostExecute(String result) {
-                        if(result != null) {
-                            Toast.makeText(MainActivity.this, result, Toast.LENGTH_LONG);
-                        }
-                        reloadData();
+                ExecutorService executor = Executors.newSingleThreadExecutor();
+                Handler handler = new Handler(Looper.getMainLooper());
+
+                executor.execute(() -> {
+                    OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
+                    try {
+                        connector.deleteBookmark(bookmark);
+                    } catch (Exception e) {
+                        Toast.makeText(
+                                MainActivity.this,
+                                getString(R.string.could_not_delete_bookmark),
+                                Toast.LENGTH_LONG
+                        ).show();
+                        return;
                     }
-                }.execute();
+                    handler.post(() -> {
+                        reloadData();
+                    });
+                });
             }
         });
     }
 
+    private void searchBookmarks(String query) {
+        if(mBookmarkFragment != null) {
+            mBookmarkFragment.search(query);
+        }
+    }
+
     private void addEditBookmark(final Bookmark bookmark) {
         setRefreshing(true);
-        AsyncTask<Void, Void, String> updateTask = new AsyncTask<Void, Void, String>() {
-            @Override
-            protected String doInBackground(Void... params) {
-                OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
+
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Handler handler = new Handler(Looper.getMainLooper());
+
+        executor.execute(() -> {
+            OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
 //                        loginData.token,
 //                        loginData.ssologin);
-                if(bookmark.getId() < 0) {
-                    // add new bookmark
-                    try {
-                        connector.addBookmark(bookmark);
-                    } catch (Exception e) {
-                        if(BuildConfig.DEBUG) e.printStackTrace();
-                        return getString(R.string.could_not_add_bookmark);
-                    }
-                } else {
-                    try {
-                        connector.editBookmark(bookmark);
-                    } catch (Exception e) {
-                        if(BuildConfig.DEBUG) e.printStackTrace();
-                        return getString(R.string.could_not_change_bookmark);
-                    }
-                }
-                return null;
-            }
+            if(bookmark.getId() < 0) {
+                // add new bookmark
+                try {
+                    connector.addBookmark(bookmark);
+                } catch (Exception e) {
+                    if(BuildConfig.DEBUG) e.printStackTrace();
 
-            @Override
-            protected  void onPostExecute(String result) {
-                if(result != null) {
-                    Toast.makeText(MainActivity.this, result, Toast.LENGTH_LONG).show();
+                    Toast.makeText(
+                            MainActivity.this,
+                            getString(R.string.could_not_add_bookmark),
+                            Toast.LENGTH_LONG
+                    ).show();
+                    return;
                 }
-                reloadData();
+            } else {
+                try {
+                    connector.editBookmark(bookmark);
+                } catch (Exception e) {
+                    if(BuildConfig.DEBUG) e.printStackTrace();
+                    Toast.makeText(
+                            MainActivity.this,
+                            getString(R.string.could_not_change_bookmark),
+                            Toast.LENGTH_LONG
+                    ).show();
+                    return;
+                }
             }
-        }.execute();
+            handler.post(this::reloadData);
+        });
     }
 
     @Override
@@ -246,7 +347,11 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        mBookmarkFragment.onBackHandled();
+        if (mBookmarkFragment.isVisible()) {
+            mBookmarkFragment.onBackHandled();
+        } else {
+            setFragment(mBookmarkFragment);
+        }
     }
 
 
@@ -264,10 +369,8 @@ public class MainActivity extends AppCompatActivity {
             Log.e(TAG, "Done!");
 
             View headerView = navigationview.getHeaderView(0);
-            TextView userTextView= (TextView)headerView.findViewById(R.id.userTextView);
-            TextView urlTextView= (TextView)headerView.findViewById(R.id.urlTextView);
-            urlTextView.setText(ssoa.url);
-            userTextView.setText(ssoa.name);
+            TextView userTextView= (TextView)headerView.findViewById(R.id.usernameTextView);
+            userTextView.setText(ssoa.userId);
             reloadData();
 
         } catch (NextcloudFilesAppAccountNotFoundException e) {

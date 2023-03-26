@@ -2,7 +2,7 @@
     <!-- owncloud/nextcloud -->
     <string name="app_name">Nextcloud Záložky</string>
     <string name="app_name_short">Záložky</string>
-    <string name="oc_bookmark_login"></string>
+    <string name="oc_bookmark_login" />
 
     <!-- persistend stuff -->
     <string name="action_change_login">Změnit přihlášení</string>
@@ -10,7 +10,7 @@
     <string name="bookmarks">Záložky</string>
     <string name="loginUserHint">Uživatelské jméno</string>
     <string name="loginPasswordHint">Heslo</string>
-    <string name="loginUrlHint">Adresa serveru https://&#8230;</string>
+    <string name="loginUrlHint">Adresa serveru https://…</string>
     <string name="connect">Přihlásit se</string>
     <string name="connect_sso">Nextcloud jednotné přihlášení (sso) – nehotové</string>
     <string name="login_manual">Přihlašovací jméno</string>

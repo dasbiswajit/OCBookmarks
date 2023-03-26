@@ -2,7 +2,7 @@
     <!-- owncloud/nextcloud -->
     <string name="app_name">Закладки Nextcloud</string>
     <string name="app_name_short">Закладки</string>
-    <string name="oc_bookmark_login"></string>
+    <string name="oc_bookmark_login" />
 
     <!-- persistend stuff -->
     <string name="action_change_login">Сменить аккаунт</string>
@@ -10,9 +10,8 @@
     <string name="bookmarks">Закладки</string>
     <string name="loginUserHint">Пользователь</string>
     <string name="loginPasswordHint">Пароль</string>
-    <string name="loginUrlHint">Адрес сервера https:// ...</string>
+    <string name="loginUrlHint">Адрес сервера https:// …</string>
     <string name="connect">Подключиться</string>
-    <string name="connect_sso">Nextcloud Single Sign On (SSO)</string>
     <string name="login_manual">Стандартный вход</string>
     <string name="save">Сохранить</string>
     <string name="edit">Правка</string>
@@ -39,7 +38,6 @@
     <string name="bookmark_saved">Закладка сохранена</string>
     <string name="reload_icons">Загрузить значки заново</string>
     <!--TODO: translate-->
-    <string name="backup_data">Backup Bookmarks to File</string>
     <string name="connectino_failed">Ошибка подключения</string>
     <string name="content_desc_tap_to_refresh">коснитесь для обновления</string>
 
@@ -60,12 +58,9 @@
     <string name="email_body">Пожалуйста, объясните проблему ниже</string>
     <string name="support_email">support@nextcloud-bookmarks.com</string>
     <string name="send_email">отправить письмо</string>
-    <string name="E_mail">E-mail</string>
     <string name="content_desc_show_password">показать пароль</string>
 
     <!-- backup result messages -->
     <!--TODO: translate-->
-    <string name="backup_successful">Bookmarks backed up to %1s</string>
-    <string name="backup_failed">Failed to create backup of bookmarks</string>
     <string name="new_tag">Новый тег</string>
 </resources>

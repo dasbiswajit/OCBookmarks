@@ -1,8 +1,8 @@
 <resources>
     <!-- owncloud/nextcloud -->
     <string name="app_name">Nextcloud Bookmarks</string>
-    <string name="app_name_short">Bookmarks</string>
-    <string name="oc_bookmark_login"></string>
+    <string name="app_name_short">Signets</string>
+    <string name="oc_bookmark_login" />
 
     <!-- persistend stuff -->
     <string name="action_change_login">Changer l\'Identifiant</string>
@@ -10,7 +10,7 @@
     <string name="bookmarks">Favoris</string>
     <string name="loginUserHint">Nom d\'utilisateur</string>
     <string name="loginPasswordHint">Mot de passe</string>
-    <string name="loginUrlHint">Adresse du serveur https://&#8230;</string>
+    <string name="loginUrlHint">Adresse du serveur https://…</string>
     <string name="connect">Connexion</string>
     <string name="connect_sso">Authentification unique Nextcloud (SSO)</string>
     <string name="login_manual">Connexion</string>

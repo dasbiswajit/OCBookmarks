@@ -2,7 +2,7 @@
     <!-- owncloud/nextcloud -->
     <string name="app_name">Nextcloud Lesezeichen</string>
     <string name="app_name_short">Lesezeichen</string>
-    <string name="oc_bookmark_login"></string>
+    <string name="oc_bookmark_login" />
 
     <!-- persistend stuff -->
     <string name="action_change_login">Anmeldedaten ändern</string>
@@ -10,7 +10,7 @@
     <string name="bookmarks">Lesezeichen</string>
     <string name="loginUserHint">Nutzername</string>
     <string name="loginPasswordHint">Passwort</string>
-    <string name="loginUrlHint">Server Adresse https://&#8230;</string>
+    <string name="loginUrlHint">Server Adresse https://…</string>
     <string name="connect">Verbinden</string>
     <string name="connect_sso">Nextcloud Single Sign On (SSO)</string>
     <string name="login_manual">Anmeldung</string>

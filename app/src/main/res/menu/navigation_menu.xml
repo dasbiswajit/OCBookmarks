@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <item android:id="@+id/bookmarks"
-        android:icon="@drawable/star"
-        android:title="@string/bookmarks"/>
+    <group  android:checkableBehavior="single">
+        <item android:id="@+id/bookmarks"
+            android:icon="@drawable/logo_bookmarks"
+            android:title="@string/bookmarks"/>
 
-    <group android:id="@+id/tag_group" />
-    <item android:id="@+id/settings"
-        android:icon="@drawable/ic_settings"
-        android:title="@string/settings"/>
+        <item android:id="@+id/settings_activity"
+            android:icon="@drawable/ic_settings"
+            android:title="@string/settings"/>
+
+        <item android:id="@+id/about_activity"
+            android:icon="@drawable/ic_about"
+            android:title="@string/about"/>
+    </group>
+
+    <group android:id="@+id/tag_group" android:checkableBehavior="single"/>
 
 </menu>

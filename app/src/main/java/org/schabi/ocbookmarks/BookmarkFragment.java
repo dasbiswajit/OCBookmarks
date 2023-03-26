@@ -23,6 +23,7 @@ import org.schabi.ocbookmarks.ui.BookmarksRecyclerViewAdapter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.PriorityQueue;
 
 /**
  * Created by the-scrabi on 15.05.17.
@@ -133,30 +134,80 @@ public class BookmarkFragment extends Fragment implements FolderListener {
         }
 
         for (Folder f: currentFolder.getChildren()) {
-            mFilteredBookmarks.add(new BookmarkListElement(f));
+            if(checkIfFolderContainsBookmarkSomewhere(f)) {
+                mFilteredBookmarks.add(new BookmarkListElement(f));
+            }
         }
 
         for (Bookmark b : mBookmarkList) {
-            boolean shouldAdd = true;
 
-            if(!mSearchTerm.equals("") &&
-                    !b.getTitle().contains(mSearchTerm) &&
-                    !b.getDescription().contains(mSearchTerm) &&
-                    !b.getUrl().contains(mSearchTerm)
-            ) {
-                shouldAdd = false;
-            }
 
-            if(!mTagFilter.equals("") && !b.getTags().contains(mTagFilter)) {
-                shouldAdd = false;
-            }
-
-            if (b.getFolders().contains(currentFolder.getId()) && shouldAdd){
+            if (b.getFolders().contains(currentFolder.getId()) && doesFilterApplyToBookmark(b)){
                 mFilteredBookmarks.add(new BookmarkListElement(b));
             }
         }
 
         mAdapter.updateBookmarklist(mFilteredBookmarks);
+    }
+
+    private boolean doesFilterApplyToBookmark(Bookmark b) {
+        boolean shouldAdd = true;
+
+        if(!mSearchTerm.equals("") &&
+                !b.getTitle().contains(mSearchTerm) &&
+                !b.getDescription().contains(mSearchTerm) &&
+                !b.getUrl().contains(mSearchTerm)
+        ) {
+            shouldAdd = false;
+        }
+
+        if(!mTagFilter.equals("") && !b.getTags().contains(mTagFilter)) {
+            shouldAdd = false;
+        }
+        return shouldAdd;
+    }
+
+    /**
+     * This is computationally expensive.
+     * @param f
+     * @return
+     */
+    private boolean checkIfFolderContainsBookmarkSomewhere(Folder f) {
+
+        // If the search is empty, always show folders, even when empty.
+        if(mSearchTerm.equals("")){
+            return true;
+        }
+
+        PriorityQueue<Folder> folderQueue = new PriorityQueue<>();
+        ArrayList<Integer> subFolderList = new ArrayList<>();
+        subFolderList.add(f.getId());
+
+        folderQueue.addAll(f.getChildren());
+        while(folderQueue.peek() != null) {
+            Folder subFolder = folderQueue.poll();
+            subFolderList.add(subFolder.getId());
+
+            // Also add when foldername contains searchterm.
+            if(subFolder.getTitle().contains(mSearchTerm)) {
+                return true;
+            }
+            for (Folder child :subFolder.getChildren()) {
+                folderQueue.add(child);
+            }
+        }
+
+        for (Bookmark bookmark :mBookmarkList) {
+            if(doesFilterApplyToBookmark(bookmark)) {
+                for (int folderid :bookmark.getFolders()) {
+                    if(subFolderList.contains(folderid)){
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
     }
 
     public void showByTag(String tag) {

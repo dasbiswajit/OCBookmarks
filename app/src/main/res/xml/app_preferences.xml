@@ -1,0 +1,38 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/preference_add">
+        <EditTextPreference
+            app:key="pref_add_default_tags"
+            app:title="@string/pref_add_default_tags_title"
+            app:summary="@string/pref_add_default_tags_summary"
+            app:enabled="true"
+            app:defaultValue="@string/pref_add_default_tags_default"
+            />
+
+        <EditTextPreference
+            app:key="pref_add_default_folder"
+            app:title="@string/pref_add_default_folder_title"
+            app:enabled="false"
+            />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/preference_quickadd">
+
+        <EditTextPreference
+            app:key="pref_quickadd_default_tags"
+            app:title="@string/pref_quickadd_default_tags_title"
+            app:summary="@string/pref_quickadd_default_tags_summary"
+            app:defaultValue="@string/pref_quickadd_default_tags_default"
+            />
+
+        <EditTextPreference
+            app:key="pref_quickadd_default_folder"
+            app:title="@string/pref_quickadd_default_folder_title"
+            app:enabled="false"
+            />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

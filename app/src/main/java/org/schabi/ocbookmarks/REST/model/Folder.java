@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Folder implements Serializable {
+public class Folder implements Serializable, Comparable<Folder> {
     private static final long serialVersionUID = 1L;
 
     // https://nextcloud-bookmarks.readthedocs.io/en/latest/folder.html#folder-model
@@ -29,7 +29,7 @@ public class Folder implements Serializable {
     private int id;
     private String title;
     private int parentFolderId;
-    private List<Folder> children = new ArrayList<>();
+    private List<Folder> children = new ArrayList<Folder>();
 
 
     public static Folder createEmptyRootFolder() {
@@ -69,6 +69,10 @@ public class Folder implements Serializable {
     }
 
     public void setChildren(List<Folder> children) {
+        if(children == null) {
+            this.children = new ArrayList<>();
+            return;
+        }
         this.children = children;
     }
 
@@ -92,5 +96,10 @@ public class Folder implements Serializable {
         result = 31 * result + parentFolderId;
         result = 31 * result + (children != null ? children.hashCode() : 0);
         return result;
+    }
+
+    @Override
+    public int compareTo(Folder other) {
+        return Integer.compare(this.id, other.id);
     }
 }

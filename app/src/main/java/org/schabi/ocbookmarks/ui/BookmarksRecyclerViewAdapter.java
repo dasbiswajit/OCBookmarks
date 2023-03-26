@@ -1,5 +1,6 @@
 package org.schabi.ocbookmarks.ui;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -46,6 +47,7 @@ public class BookmarksRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerV
     }
 
 
+    @SuppressLint("NotifyDataSetChanged")
     public void updateBookmarklist(ArrayList<BookmarkListElement> listElements) {
         this.mListElements.clear();
         this.mListElements.addAll(listElements);

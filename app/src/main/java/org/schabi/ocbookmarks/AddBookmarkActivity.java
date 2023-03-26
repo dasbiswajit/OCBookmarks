@@ -1,6 +1,5 @@
 package org.schabi.ocbookmarks;
 
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.AsyncTask;
@@ -9,6 +8,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.preference.PreferenceManager;
 
 import com.nextcloud.android.sso.BuildConfig;
 import com.nextcloud.android.sso.api.NextcloudAPI;
@@ -23,6 +23,8 @@ import org.schabi.ocbookmarks.api.LoginData;
 import org.schabi.ocbookmarks.api.SSOUtil;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 
+import java.util.ArrayList;
+
 public class AddBookmarkActivity extends AppCompatActivity implements BookmarkListener {
 
     LoginData loginData = new LoginData();
@@ -30,15 +32,26 @@ public class AddBookmarkActivity extends AppCompatActivity implements BookmarkLi
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.add_bookmark_activity);
+        setContentView(R.layout.activity_add_bookmark);
         setTitle("");
 
         Intent intent = getIntent();
         String title = intent.getStringExtra(Intent.EXTRA_SUBJECT);
         String url = intent.getStringExtra(Intent.EXTRA_TEXT);
 
+
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String tags = prefs.getString("pref_add_default_tags", getString(R.string.pref_add_default_tags_default));
+
+        ArrayList<String> list = new ArrayList<>();
+        for (String s : tags.split(",")) {
+            if(!s.isBlank()) {
+                list.add(s);
+            }
+        }
+
         EditBookmarkDialog bookmarkDialog = new EditBookmarkDialog();
-        bookmarkDialog.newBookmark(title, url);
+        bookmarkDialog.newBookmark(title, url, list);
         AlertDialog dialog = bookmarkDialog.getDialog(this, null, this);
         dialog.show();
 
