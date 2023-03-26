@@ -1,0 +1,2 @@
+- API fix: now user does need to reauthenticate the app every time opes the app. !68
+- Quickadd Fix: Check for existing bookmark before adding if exists.

@@ -6,8 +6,8 @@
 
     <!-- persistend stuff -->
     <string name="action_change_login">Changer l\'Identifiant</string>
-    <string name="tags">Tags</string>
-    <string name="bookmarks">Marque-pages</string>
+    <string name="tags">Étiquettes</string>
+    <string name="bookmarks">Favoris</string>
     <string name="loginUserHint">Nom d\'utilisateur</string>
     <string name="loginPasswordHint">Mot de passe</string>
     <string name="loginUrlHint">Adresse du serveur https://…</string>
@@ -18,46 +18,38 @@
     <string name="edit">Modifier</string>
     <string name="delete">Supprimer</string>
     <string name="share">Partager</string>
-    <string name="sure_to_delete_bookmark">Supprimer ce marque-page?</string>
+    <string name="sure_to_delete_bookmark">Supprimer ce favori ?</string>
     <string name="bookmark_url_hint">URL</string>
     <string name="bookmark_title_hint">Titre</string>
     <string name="bookmark_description_hint">Description</string>
-    <string name="edit_tag">Modifier le tag</string>
+    <string name="edit_tag">Modifier l\'étiquette</string>
     <string name="cancel">Annuler</string>
-    <string name="add_tags">Ajouter des tags</string>
-    <string name="sure_to_delete_tag">Supprimer ce tag ?</string>
+    <string name="add_tags">Ajouter des étiquettes</string>
+    <string name="sure_to_delete_tag">Supprimer cette étiquette ?</string>
     <string name="yes">Oui</string>
     <string name="no">Non</string>
-    <string name="could_not_update_tag">Impossible d\'actualiser le tag.</string>
-    <string name="could_not_delete_tag">Impossible de supprimer le tag.</string>
+    <string name="could_not_update_tag">Impossible de mettre à jour l\'étiquette.</string>
+    <string name="could_not_delete_tag">Impossible de supprimer l\'étiquette.</string>
     <string name="no_url_entered">Aucune URL renseignée</string>
     <string name="no_title_entered">Aucun titre saisi</string>
-    <string name="could_not_add_bookmark">Impossible d\'ajouter le marque-page</string>
-    <string name="could_not_change_bookmark">Impossible de changer le marque-page</string>
-    <string name="could_not_delete_bookmark">Impossible de supprimer le marque-page</string>
+    <string name="could_not_add_bookmark">Impossible d\'ajouter le favori</string>
+    <string name="bookmark_already_added">Un favori a déjà été ajouté !</string>
+    <string name="could_not_change_bookmark">Impossible de changer le favori</string>
+    <string name="could_not_delete_bookmark">Impossible de supprimer le favori</string>
     <string name="not_yet_logged_in">Vous n\'êtes pas encore connecté.</string>
-    <string name="bookmark_saved">Marque-page sauvegardé</string>
-    <string name="reload_icons">Recharger les Icônes</string>
-    <!--TODO: translate-->
-    <string name="connectino_failed">La connexion a échoué</string>
+    <string name="bookmark_saved">Favori sauvegardé</string>
+    <string name="reload_icons">Recharger les icônes</string>
+    <string name="backup_data">Sauvegarder les favoris dans un fichier</string>
+    <string name="connectino_failed">Échec de la connexion</string>
     <string name="content_desc_tap_to_refresh">Tapoter pour rafraîchir</string>
 
     <!-- login errors -->
-    <string name="connection_failed_login">La connexion a échoué. Vérifiez\n
-       &#x2022; Votre accès à Internet\n
-       &#x2022; L\'orthographe de l\'URL\n
-       &#x2022; Les divers certificats</string>
-    <string name="login_host_not_found">La connexion a échoué. Vérifier que\n
-       &#x2022; Vous avez entré la bonne URL.</string>
-    <string name="login_failed">L\'identification a échoué. Vérifiez que\n
-       &#x2022; L\'URL est correcte.\n
-       &#x2022; Le nom d\'utilisateur/mot de passe sont corrects.\n
-       &#x2022; Bookmark App v0.10.2 ou supérieur est installé sur votre ownCloud</string>
-    <string name="login_timeout">La connexion a échoué. Vérifier que\n
-       &#x2022; Vous avez un accès Internet.\n
-       &#x2022; L\'URL est correcte.\n
-       &#x2022; Vous avez entré le bon numéro de port.</string>
-    <string name="email_subject">Aide de NextCloud BookMarks!</string>
+    <string name="connection_failed_login">Échec de la connexion. Vérifiez que\n &#x2022; Vous avez accès à Internet.\n &#x2022; L\'URL est correcte.\n &#x2022; Vous avez importé les certificats auto-signés.</string>
+    <string name="login_host_not_found">Échec de la connexion. Vérifier que\n &#x2022; Vous avez entré la bonne URL.</string>
+    <string name="login_failed">Échec de l\'identification. Vérifiez que\n &#x2022; L\'URL est correcte.\n &#x2022; Le nom d\'utilisateur/mot de passe sont corrects.\n &#x2022; Application Bookmarks v0.10.1 ou supérieur est installé sur votre Nextcloud</string>
+    <string name="login_timeout">Échec de la connexion. Vérifier que\n &#x2022; Vous avez accès à Internet.\n &#x2022; L\'URL est correcte.\n &#x2022; Vous avez entré le bon numéro de port.</string>
+    <string name="sso_failed">Impossible de se connecter via SSO. Veuillez vérifier que l\'application Nextcloud est à jour et essayer de supprimer le stockage des deux, Nextcloud et Bookmarks si le problème persiste.</string>
+    <string name="email_subject">Aide de Nextcloud Bookmarks !</string>
     <string name="email_body">Veuillez expliquer le problème ci-dessous</string>
     <string name="support_email">support@nextcloud-bookmarks.com</string>
     <string name="send_email">envoyer un e-mail</string>
@@ -65,6 +57,14 @@
     <string name="content_desc_show_password">afficher le mot de passe</string>
 
     <!-- backup result messages -->
-    <!--TODO: translate-->
-    <string name="new_tag">Nouveau tag</string>
+    <string name="backup_successful">Favoris sauvegardés jusqu\'à %1s</string>
+    <string name="backup_failed">Échec de création de sauvegarde des favoris</string>
+    <string name="new_tag">Nouvelle étiquette</string>
+    <string name="share_target_quick">Ajout rapide</string>
+    <string name="share_target_normal">Ajouter à Bookmarks</string>
+    <string name="nav_drawer_tags_header">Etiquettes</string>
+    <string name="settings">Paramètres</string>
+    <string name="nav_open">Ouvrir le tiroir</string>
+    <string name="nav_close">Fermer le tiroir</string>
+    <string name="login_error_no_bookmarks_api">Application Bookmarks non installé sur le serveur sélectionné.</string>
 </resources>
