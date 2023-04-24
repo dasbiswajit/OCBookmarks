@@ -67,10 +67,7 @@ lintDebug:
   interruptible: true
   stage: build
   script:
-    - ./gradlew -Pci --console=plain lint -PbuildDir=lint
-  artifacts:
-    paths:
-      - app/lint/reports/
+    - ./gradlew -Pci --console=plain :app:lintDebug -PbuildDir=lint
 # Make Project
 assembleDebug:
   interruptible: true

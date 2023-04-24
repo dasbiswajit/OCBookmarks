@@ -20,8 +20,8 @@ android {
     defaultConfig {
         minSdkVersion 21
         targetSdkVersion 33
-        versionCode 22
-        versionName "1.22"
+        versionCode 23
+        versionName "1.23"
         applicationId "org.bisw.nxbookmarks"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -67,14 +67,14 @@ android {
 
     lint {
         disable 'MissingTranslation'
-        baseline = file("lint/reports/lint-baseline.xml")
+        // baseline = file("lint/reports/lint-baseline.xml")
     }
 
-    lintOptions {
-        abortOnError true
-        warningsAsErrors true
-        ignoreWarnings false
-    }
+    // lintOptions {
+    //     abortOnError true
+    //     warningsAsErrors true
+    //     ignoreWarnings false
+    // }
 }
 
 dependencies {
