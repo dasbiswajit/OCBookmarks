@@ -36,9 +36,7 @@ public class OCBookmarksRestConnector {
     private final NextcloudAPI nextcloudAPI;
     String TAG = this.getClass().toString();
 
-
     private static int PAGE_SIZE = 300;
-
 
     /**
      * @param nextcloudAPI will be used if not null instead of traditional user / password authentication
@@ -46,9 +44,7 @@ public class OCBookmarksRestConnector {
     public OCBookmarksRestConnector(NextcloudAPI nextcloudAPI) {
         this.nextcloudAPI = nextcloudAPI;
         // host is defined by SingleSignOnAccount
-
         apiRootUrl = "/index.php/apps/bookmarks/public/rest/v2";
-        Log.e(TAG,"API Root-Url: "+apiRootUrl);
     }
 
     /**

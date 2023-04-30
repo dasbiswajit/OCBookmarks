@@ -13,11 +13,9 @@ data class DbBookmark(
     @ColumnInfo(name = "description") val description: String?,
 
 
-    /*@TypeConverters(Converters::class)
     @ColumnInfo(name = "tags") val tags: ArrayList<String>,
-    @TypeConverters(Converters::class)
     @ColumnInfo(name = "folders") val folders: ArrayList<Int>,
-*/
+
 ) {
     override fun toString(): String = "DbBookmark[$id]: $title - $url"
 }

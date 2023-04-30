@@ -19,15 +19,12 @@ import com.nextcloud.android.sso.model.SingleSignOnAccount;
 
 import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
 import org.schabi.ocbookmarks.REST.model.Bookmark;
-import org.schabi.ocbookmarks.api.LoginData;
 import org.schabi.ocbookmarks.api.SSOUtil;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 
 import java.util.ArrayList;
 
 public class AddBookmarkActivity extends AppCompatActivity implements BookmarkListener {
-
-    LoginData loginData = new LoginData();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

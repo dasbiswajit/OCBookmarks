@@ -27,7 +27,6 @@ import com.nextcloud.android.sso.ui.UiExceptionManager;
 
 import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
 import org.schabi.ocbookmarks.REST.RequestException;
-import org.schabi.ocbookmarks.api.LoginData;
 import org.schabi.ocbookmarks.api.SSOUtil;
 
 
@@ -42,7 +41,6 @@ public class LoginAcitivty extends AppCompatActivity {
     private static final int SSO_FAILED = 5;
     private static final int BOOKMARK_NOT_INSTALLED = 6;
 
-    LoginData loginData = new LoginData();
 
     Button ssoButton;
     TextView errorView;
@@ -85,13 +83,10 @@ public class LoginAcitivty extends AppCompatActivity {
 
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-
         try {
             AccountImporter.onActivityResult(requestCode, resultCode, data, this, (account) -> {
-
                 Log.d(TAG, "Login Attempt: "+account.name);
                 SingleAccountHelper.setCurrentAccount(this.getApplicationContext(), account.name);
-                loginData.ssologin = true;
                 checkIfSSOIsDone();
             });
         } catch (AccountImportCancelledException e) {
@@ -115,24 +110,15 @@ public class LoginAcitivty extends AppCompatActivity {
         try {
             SingleAccountHelper.getCurrentSingleSignOnAccount(this.getApplicationContext());
             // If we pass here, we do have an account set and can continue.
-
-            TestLoginTask testLoginTask = new TestLoginTask();
-            testLoginTask.execute(loginData);
+            (new TestLoginTask()).execute();
         } catch (NextcloudFilesAppAccountNotFoundException | NoCurrentAccountSelectedException e) {
             Log.i(TAG, "No Account available. Please log in.");
         }
     }
 
 
-    @SuppressLint("ResourceType")
-    private void storeLogin(LoginData loginData) {
-        SharedPreferences.Editor editor = sharedPrefs.edit();
-        editor.putBoolean(getString(R.string.ssologin), loginData.ssologin);
-        editor.apply();
-    }
-
-    private class TestLoginTask extends AsyncTask<LoginData, Void, Integer> {
-        protected Integer doInBackground(LoginData... loginDatas) {
+    private class TestLoginTask extends AsyncTask<Void, Void, Integer> {
+        protected Integer doInBackground(Void... params) {
             NextcloudAPI nextcloudAPI;
             try {
                 nextcloudAPI = SSOUtil.getNextcloudAPI(LoginAcitivty.this, SingleAccountHelper.getCurrentSingleSignOnAccount(LoginAcitivty.this));
@@ -163,6 +149,7 @@ public class LoginAcitivty extends AppCompatActivity {
                 if (re.getMessage().contains("SocketTimeout")) {
                     return TIME_OUT;
                 }
+                re.printStackTrace();
                 return CONNECTION_FAIL;
             } catch (Exception e) {
                 return CONNECTION_FAIL;
@@ -170,14 +157,11 @@ public class LoginAcitivty extends AppCompatActivity {
         }
 
         protected void onPostExecute(Integer result) {
-            if (result == OK) {
-                storeLogin(loginData);
+            if (result == OK || result == TIME_OUT) {
                 Intent intent = new Intent(mContext, MainActivity.class);
                 startActivity(intent);
             } else {
                 errorContainer.setVisibility(View.VISIBLE);
-                SSOUtil.invalidateAPICache();
-                SingleAccountHelper.setCurrentAccount(LoginAcitivty.this, null);
                 switch (result) {
                     case CONNECTION_FAIL:
                         errorView.setText(getString(R.string.connection_failed_login));
@@ -188,11 +172,10 @@ public class LoginAcitivty extends AppCompatActivity {
                     case FILE_NOT_FOUND:
                         errorView.setText(getString(R.string.login_failed));
                         break;
-                    case TIME_OUT:
-                        errorView.setText(getString(R.string.login_timeout));
-                        break;
                     case SSO_FAILED:
                         errorView.setText(getString(R.string.sso_failed));
+                        SingleAccountHelper.setCurrentAccount(LoginAcitivty.this, null);
+                        SSOUtil.invalidateAPICache();
                         break;
                     case BOOKMARK_NOT_INSTALLED:
                         errorView.setText(R.string.login_error_no_bookmarks_api);

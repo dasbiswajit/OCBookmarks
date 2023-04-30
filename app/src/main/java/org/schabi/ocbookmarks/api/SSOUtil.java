@@ -20,6 +20,7 @@ public class SSOUtil {
     private static final String TAG = SSOUtil.class.getSimpleName();
 
     private static NextcloudAPI mNextcloudAPI;
+    private static boolean mConnected = false;
 
     public static NextcloudAPI getNextcloudAPI(@NonNull Context appContext, @NonNull SingleSignOnAccount ssoAccount) {
         if (mNextcloudAPI != null) {
@@ -29,12 +30,14 @@ public class SSOUtil {
         final NextcloudAPI nextcloudAPI = new NextcloudAPI(appContext, ssoAccount, new GsonBuilder().create(), new NextcloudAPI.ApiConnectedListener() {
             @Override
             public void onConnected() {
-                Log.i(TAG, "SSO API connected for " + ssoAccount);
+                Log.i(TAG, "SSO API connected for " + ssoAccount.name);
+                mConnected = true;
             }
 
             @Override
             public void onError(Exception ex) {
                 ex.printStackTrace();
+                mConnected = true;
             }
         });
         mNextcloudAPI = nextcloudAPI;
@@ -51,5 +54,10 @@ public class SSOUtil {
             mNextcloudAPI.stop();
         }
         mNextcloudAPI = null;
+        mConnected = false;
+    }
+
+    public static boolean isConnected() {
+        return mConnected;
     }
 }

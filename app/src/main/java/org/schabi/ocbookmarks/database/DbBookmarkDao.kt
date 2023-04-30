@@ -3,6 +3,7 @@ package org.schabi.ocbookmarks.database
 import androidx.room.*
 
 @Dao
+@TypeConverters(value = [Converters::class])
 interface DbBookmarkDao {
     @Query("SELECT * FROM DbBookmark")
     fun getAll(): List<DbBookmark>

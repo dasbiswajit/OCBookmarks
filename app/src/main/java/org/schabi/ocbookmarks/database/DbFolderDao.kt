@@ -10,6 +10,9 @@ interface DbFolderDao {
     @Query("SELECT * FROM DbFolder WHERE id IN (:folderIds)")
     fun loadAllByIds(folderIds: IntArray): List<DbFolder>
 
+    @Query("SELECT * FROM DbFolder WHERE id LIKE :folderId LIMIT 1")
+    fun findByID(folderId: Int): DbFolder
+
     @Query("SELECT * FROM DbFolder WHERE parent_folder LIKE :id LIMIT 1")
     fun findByParentID(id: Int): DbFolder
 

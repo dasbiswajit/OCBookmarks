@@ -51,6 +51,8 @@ import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
 import org.schabi.ocbookmarks.REST.model.Folder;
 import org.schabi.ocbookmarks.api.SSOUtil;
 import org.schabi.ocbookmarks.database.AppDatabase;
+import org.schabi.ocbookmarks.database.DbBookmark;
+import org.schabi.ocbookmarks.database.DbFolder;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 import org.schabi.ocbookmarks.listener.OnRequestReloadListener;
 import org.schabi.ocbookmarks.ui.AboutFragment;
@@ -65,8 +67,10 @@ import java.io.FileReader;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -100,6 +104,13 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_main);
+
+        // first, check if we have sso access.
+        prepareSSO();
+        // update data:
+        reloadData();
+
+
 
         //Get Navigationview and do the action
         drawerLayout = findViewById(R.id.drawer_layout);
@@ -206,7 +217,6 @@ public class MainActivity extends AppCompatActivity {
             setupBookmarkFragmentListener();
         }
 
-        prepareSSO();
     }
 
     @Override
@@ -373,10 +383,9 @@ public class MainActivity extends AppCompatActivity {
             mNextcloudAPI = SSOUtil.getNextcloudAPI(this, ssoa);
             Log.e(TAG, "Done!");
 
-            View headerView = navigationview.getHeaderView(0);
-            TextView userTextView= (TextView)headerView.findViewById(R.id.usernameTextView);
-            userTextView.setText(ssoa.userId);
-            reloadData();
+            //View headerView = navigationview.getHeaderView(0);
+            //TextView userTextView= (TextView)headerView.findViewById(R.id.usernameTextView);
+            //userTextView.setText(ssoa.userId);
 
         } catch (NextcloudFilesAppAccountNotFoundException e) {
             e.printStackTrace();
@@ -386,6 +395,7 @@ public class MainActivity extends AppCompatActivity {
             Log.e(TAG, e.toString());
             Intent intent = new Intent(this, LoginAcitivty.class);
             startActivity(intent);
+            finish();
         }
     }
 
@@ -457,30 +467,65 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private class RelodDataTask extends AsyncTask<Void, Void, Bookmark[]> {
+        AppDatabase db = Room.databaseBuilder(getApplicationContext(), AppDatabase.class, DATABASE_NAME).build();
         Folder root = null;
         protected Bookmark[] doInBackground(Void... bla) {
             try {
                 prepareSSO();
                 OCBookmarksRestConnector connector =
                         new OCBookmarksRestConnector(mNextcloudAPI);
-                        //new OCBookmarksRestConnector(loginData.url, loginData.user, loginData.password,loginData.token,loginData.ssologin);
+
                 root = connector.getFolders();
 
                 JSONArray data = connector.getRawBookmarks();
-                storeToFile(data);
-
-                AppDatabase db = Room.databaseBuilder(getApplicationContext(),
-                        AppDatabase.class, DATABASE_NAME).build();
-                Folder frest = connector.getFolders();
-                db.folderDao().importFromFolder(frest);
 
 
-                return connector.getFromRawJson(data);
+                Bookmark[] b = connector.getFromRawJson(data);
+                for (Bookmark bookmark : b) {
+                    Log.e("DB", "add: "+bookmark.getTitle());
+                    DbBookmark dbb = new DbBookmark(
+                            bookmark.getId(),
+                            bookmark.getUrl(),
+                            bookmark.getTitle(),
+                            bookmark.getDescription(),
+                            bookmark.getTags(),
+                            (ArrayList<Integer>) bookmark.getFolders()
+                    );
+                    db.bookmarksDao().insertAll(dbb);
+                    Log.e("DB", "add: "+bookmark.getFolders().get(0));
+
+                }
+
+                db.folderDao().importFromFolder(connector.getFolders());
+
             } catch (Exception e) {
                 e.printStackTrace();
-                if(BuildConfig.DEBUG) e.printStackTrace();
-                return null;
             }
+
+
+            List<DbBookmark> bookmarkList = db.bookmarksDao().getAll();
+
+            Bookmark[] bookmarks2 = new Bookmark[bookmarkList.size()];
+
+            for (int i = 0; i < bookmarkList.size(); i++) {
+                Bookmark b = Bookmark.emptyInstance();
+                b.setId(bookmarkList.get(i).getId());
+                b.setTitle(bookmarkList.get(i).getTitle());
+                b.setUrl(bookmarkList.get(i).getUrl());
+                b.setDescription(bookmarkList.get(i).getDescription());
+                b.setTags(bookmarkList.get(i).getTags());
+                b.setFolders(bookmarkList.get(i).getFolders());
+                Log.e("DB", "load from database: "+b.getTitle());
+                bookmarks2[i] = b;
+            }
+
+            DbFolder f = db.folderDao().findByID(-1);
+            root = new Folder();
+            root.setId(f.getId());
+            root.setTitle(f.getTitle());
+            root.setParentFolderId(f.getParentFolder());
+
+            return bookmarks2;
         }
 
         protected void onPostExecute(Bookmark[] bookmarks) {
@@ -612,18 +657,6 @@ public class MainActivity extends AppCompatActivity {
             } catch (Exception e) {
                 if (BuildConfig.DEBUG) e.printStackTrace();
             }
-        }
-    }
-
-    private void storeToFile(JSONArray data) {
-        try {
-            FileOutputStream jsonFile =
-                    new FileOutputStream(getFilesDir() + File.pathSeparator + DATA_FILE_NAME);
-            jsonFile.write(data.toString().getBytes());
-            jsonFile.flush();
-            jsonFile.close();
-        } catch (Exception e) {
-            if (BuildConfig.DEBUG) e.printStackTrace();
         }
     }
 }
