@@ -100,13 +100,15 @@ public class LoginAcitivty extends AppCompatActivity {
     }
 
     private void setLoadingState(boolean isLoading) {
-        if(isLoading) {
-            mLoadingIcon.setVisibility(View.VISIBLE);
-            ssoButton.setVisibility(View.INVISIBLE);
-        } else {
-            mLoadingIcon.setVisibility(View.INVISIBLE);
-            ssoButton.setVisibility(View.VISIBLE);
-        }
+        runOnUiThread(() -> {
+            if(isLoading) {
+                mLoadingIcon.setVisibility(View.VISIBLE);
+                ssoButton.setVisibility(View.INVISIBLE);
+            } else {
+                mLoadingIcon.setVisibility(View.INVISIBLE);
+                ssoButton.setVisibility(View.VISIBLE);
+            }
+        });
     }
 
     private void checkIfSSOIsDone() {
