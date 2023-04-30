@@ -17,13 +17,13 @@ abstract class AppDatabase : RoomDatabase() {
     fun tags(): ArrayList<String> {
         val tagList = ArrayList<String>()
 
-        /*bookmarksDao().getAll().forEach { bookmark ->
+        bookmarksDao().getAll().forEach { bookmark ->
             bookmark.tags.forEach { tag ->
                 if(!tagList.contains(tag)) {
                     tagList.add(tag)
                 }
             }
-        }*/
+        }
 
         return tagList
     }

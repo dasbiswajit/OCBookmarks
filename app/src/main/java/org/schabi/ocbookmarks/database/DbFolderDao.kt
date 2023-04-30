@@ -1,6 +1,7 @@
 package org.schabi.ocbookmarks.database
 
 import androidx.room.*
+import org.schabi.ocbookmarks.REST.model.Folder
 
 @Dao
 interface DbFolderDao {
@@ -23,10 +24,26 @@ interface DbFolderDao {
     fun delete(dbFolder: DbFolder)
 
     fun importFromFolder(folder: org.schabi.ocbookmarks.REST.model.Folder) {
-        var current = DbFolder(folder.id, folder.title, folder.parentFolderId)
+        val childIDs = ArrayList<Int>();
+
+        for (child in folder.children) {
+            childIDs.add(child.id)
+        }
+
+        val current = DbFolder(folder.id, folder.title, folder.parentFolderId, childIDs)
         insertAll(current)
         for (f in folder.children) {
             importFromFolder(f)
         }
+    }
+
+
+    fun getHierachyById(folderId: Int): Folder {
+        val folderDB = findByID(folderId)
+        val folder = folderDB.asModel()
+        for (id in folderDB.childIDs){
+            folder.children.add(getHierachyById(id))
+        }
+        return folder
     }
 }

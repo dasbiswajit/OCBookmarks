@@ -156,41 +156,6 @@ public class Bookmark {
 //                "isPublic:" + Boolean.toString(isPublic);
     }
 
-
-    public static String[] getTagsFromBookmarks(Bookmark[] bookmarks) {
-        Vector<String> tagList = new Vector<>();
-        for(Bookmark b : bookmarks) {
-            for(String tag : b.getTags()) {
-                if(!tagList.contains(tag)) {
-                    tagList.add(tag);
-                }
-            }
-        }
-
-        String[] returnTagList = new String[tagList.size()];
-        for(int i = 0; i < returnTagList.length; i++) {
-            returnTagList[i] = tagList.get(i);
-        }
-        return returnTagList;
-    }
-
-    public static int[] getFoldersFromBookmarks(Bookmark[] bookmarks) {
-        Vector<Integer> folderList = new Vector<>();
-        for(Bookmark b : bookmarks) {
-            for(int folder : b.getFolders()) {
-                if(!folderList.contains(folder)) {
-                    folderList.add(folder);
-                }
-            }
-        }
-
-        int[] returnFolderList = new int[folderList.size()];
-        for(int i = 0; i < returnFolderList.length; i++) {
-            returnFolderList[i] = folderList.get(i);
-        }
-        return returnFolderList;
-    }
-
     public boolean isFolder() {
         return isFolder;
     }

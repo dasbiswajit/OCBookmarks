@@ -469,62 +469,32 @@ public class MainActivity extends AppCompatActivity {
     private class RelodDataTask extends AsyncTask<Void, Void, Bookmark[]> {
         AppDatabase db = Room.databaseBuilder(getApplicationContext(), AppDatabase.class, DATABASE_NAME).build();
         Folder root = null;
+        ArrayList<String> tags = new ArrayList<>();
         protected Bookmark[] doInBackground(Void... bla) {
             try {
                 prepareSSO();
                 OCBookmarksRestConnector connector =
                         new OCBookmarksRestConnector(mNextcloudAPI);
 
-                root = connector.getFolders();
-
                 JSONArray data = connector.getRawBookmarks();
-
 
                 Bookmark[] b = connector.getFromRawJson(data);
                 for (Bookmark bookmark : b) {
-                    Log.e("DB", "add: "+bookmark.getTitle());
-                    DbBookmark dbb = new DbBookmark(
-                            bookmark.getId(),
-                            bookmark.getUrl(),
-                            bookmark.getTitle(),
-                            bookmark.getDescription(),
-                            bookmark.getTags(),
-                            (ArrayList<Integer>) bookmark.getFolders()
-                    );
-                    db.bookmarksDao().insertAll(dbb);
-                    Log.e("DB", "add: "+bookmark.getFolders().get(0));
-
+                    db.bookmarksDao().insertAll(DbBookmark.Companion.asDB(bookmark));
                 }
-
                 db.folderDao().importFromFolder(connector.getFolders());
-
             } catch (Exception e) {
                 e.printStackTrace();
             }
 
-
+            root = db.folderDao().getHierachyById(-1);
+            tags.clear();
+            tags.addAll(db.tags());
             List<DbBookmark> bookmarkList = db.bookmarksDao().getAll();
-
             Bookmark[] bookmarks2 = new Bookmark[bookmarkList.size()];
-
             for (int i = 0; i < bookmarkList.size(); i++) {
-                Bookmark b = Bookmark.emptyInstance();
-                b.setId(bookmarkList.get(i).getId());
-                b.setTitle(bookmarkList.get(i).getTitle());
-                b.setUrl(bookmarkList.get(i).getUrl());
-                b.setDescription(bookmarkList.get(i).getDescription());
-                b.setTags(bookmarkList.get(i).getTags());
-                b.setFolders(bookmarkList.get(i).getFolders());
-                Log.e("DB", "load from database: "+b.getTitle());
-                bookmarks2[i] = b;
+                bookmarks2[i] = bookmarkList.get(i).asModel();
             }
-
-            DbFolder f = db.folderDao().findByID(-1);
-            root = new Folder();
-            root.setId(f.getId());
-            root.setTitle(f.getTitle());
-            root.setParentFolderId(f.getParentFolder());
-
             return bookmarks2;
         }
 
@@ -542,7 +512,7 @@ public class MainActivity extends AppCompatActivity {
                 SubMenu subMenu = menu.addSubMenu(R.id.tag_group, 1, Menu.NONE, R.string.nav_drawer_tags_header);
 
                 int i = TAGLIST_MIN_ID;
-                for (String tag: Bookmark.getTagsFromBookmarks(bookmarks)) {
+                for (String tag: tags) {
                     MenuItem menuItem = subMenu.add(i, i++, Menu.NONE, tag);
                     menuItem.setIcon(R.drawable.ic_tag);
                 }

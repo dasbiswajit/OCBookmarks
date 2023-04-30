@@ -3,7 +3,7 @@ package org.schabi.ocbookmarks.database
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import androidx.room.TypeConverters
+import org.schabi.ocbookmarks.REST.model.Bookmark
 
 @Entity
 data class DbBookmark(
@@ -18,4 +18,30 @@ data class DbBookmark(
 
 ) {
     override fun toString(): String = "DbBookmark[$id]: $title - $url"
+
+
+    fun asModel(): Bookmark {
+        val bookmark = Bookmark.emptyInstance()
+        bookmark.id = this.id
+        bookmark.title = this.title
+        bookmark.url = this.url
+        bookmark.description = this.description
+        bookmark.tags = this.tags
+        bookmark.folders = this.folders
+        return bookmark
+    }
+
+    companion object {
+        fun asDB(bookmark: Bookmark): DbBookmark {
+            return DbBookmark(
+                bookmark.id,
+                bookmark.url,
+                bookmark.title,
+                bookmark.description,
+                bookmark.tags,
+                bookmark.folders as ArrayList<Int>
+            );
+        }
+    }
+
 }
