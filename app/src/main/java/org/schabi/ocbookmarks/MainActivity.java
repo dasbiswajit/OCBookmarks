@@ -1,5 +1,7 @@
 package org.schabi.ocbookmarks;
 
+import static org.schabi.ocbookmarks.database.AppDatabase.DATABASE_NAME;
+
 import android.content.Intent;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -25,6 +27,7 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
+import androidx.room.Room;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
@@ -47,6 +50,7 @@ import org.schabi.ocbookmarks.REST.model.Bookmark;
 import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
 import org.schabi.ocbookmarks.REST.model.Folder;
 import org.schabi.ocbookmarks.api.SSOUtil;
+import org.schabi.ocbookmarks.database.AppDatabase;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 import org.schabi.ocbookmarks.listener.OnRequestReloadListener;
 import org.schabi.ocbookmarks.ui.AboutFragment;
@@ -62,6 +66,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -463,8 +468,18 @@ public class MainActivity extends AppCompatActivity {
 
                 JSONArray data = connector.getRawBookmarks();
                 storeToFile(data);
+
+
+
+                AppDatabase db = Room.databaseBuilder(getApplicationContext(),
+                        AppDatabase.class, DATABASE_NAME).build();
+                Folder frest = connector.getFolders();
+                db.folderDao().importFromFolder(frest);
+
+
                 return connector.getFromRawJson(data);
             } catch (Exception e) {
+                e.printStackTrace();
                 if(BuildConfig.DEBUG) e.printStackTrace();
                 return null;
             }
