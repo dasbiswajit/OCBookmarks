@@ -9,7 +9,6 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -43,10 +42,8 @@ public class BookmarkFragment extends Fragment implements FolderListener {
     private String mTagFilter = "";
     private String mSearchTerm = "";
 
-
     private OnRequestReloadListener onRequestReloadListener = null;
     private BookmarkListener bookmarkListener = null;
-
 
 
     @Override
@@ -56,7 +53,6 @@ public class BookmarkFragment extends Fragment implements FolderListener {
         }
         buildCurrentView(f);
     }
-
 
     public void setBookmarkListener(BookmarkListener listener) {
         bookmarkListener = listener;
@@ -141,8 +137,6 @@ public class BookmarkFragment extends Fragment implements FolderListener {
         }
 
         for (Bookmark b : mBookmarkList) {
-            Log.e("TAG", "for (Bookmark b : mBookmarkList): "+b.getTitle());
-            Log.e("TAG", "for (Bookmark b : mBookmarkList): "+b.getFolders().contains(currentFolder.getId()));
             if (b.getFolders().contains(currentFolder.getId()) && doesFilterApplyToBookmark(b)){
                 mFilteredBookmarks.add(new BookmarkListElement(b));
             }
@@ -238,10 +232,6 @@ public class BookmarkFragment extends Fragment implements FolderListener {
         mSearchTerm = "";
         mTagFilter = "";
         mBookmarkList.addAll(Arrays.asList(bookmarks));
-        Log.e("TAG", "bookmarks size: "+bookmarks.length);
-        Log.e("TAG", "hierarchy: "+hierarchy.getId());
-        Log.e("TAG", "mBookmarkList size: "+mBookmarkList.size());
-        Log.e("TAG", "mRootFolder: "+mRootFolder.getId());
         buildCurrentView(mRootFolder);
     }
 
@@ -256,10 +246,8 @@ public class BookmarkFragment extends Fragment implements FolderListener {
 
     public Folder getCurrentFolder() {
         if(mCurrentFolder == null) {
-            Log.e("TAG", "gcf" + mRootFolder.getTitle());
             return mRootFolder;
         }
-        Log.e("TAG", "gcf" + mCurrentFolder.getTitle());
         return mCurrentFolder;
     }
 }
