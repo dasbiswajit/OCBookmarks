@@ -469,8 +469,6 @@ public class MainActivity extends AppCompatActivity {
                 JSONArray data = connector.getRawBookmarks();
                 storeToFile(data);
 
-
-
                 AppDatabase db = Room.databaseBuilder(getApplicationContext(),
                         AppDatabase.class, DATABASE_NAME).build();
                 Folder frest = connector.getFolders();

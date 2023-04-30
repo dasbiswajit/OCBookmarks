@@ -1,9 +1,12 @@
 package org.schabi.ocbookmarks;
 
+import static org.schabi.ocbookmarks.database.AppDatabase.DATABASE_NAME;
+
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.room.Room;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -16,6 +19,8 @@ import android.view.ViewGroup;
 import org.schabi.ocbookmarks.REST.model.Bookmark;
 import org.schabi.ocbookmarks.REST.model.BookmarkListElement;
 import org.schabi.ocbookmarks.REST.model.Folder;
+import org.schabi.ocbookmarks.database.AppDatabase;
+import org.schabi.ocbookmarks.database.DbBookmark;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 import org.schabi.ocbookmarks.listener.FolderListener;
 import org.schabi.ocbookmarks.listener.OnRequestReloadListener;
@@ -23,6 +28,7 @@ import org.schabi.ocbookmarks.ui.BookmarksRecyclerViewAdapter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.PriorityQueue;
 
 /**
@@ -231,12 +237,30 @@ public class BookmarkFragment extends Fragment implements FolderListener {
     }
 
     public void updateData(Folder hierarchy, Bookmark[] bookmarks) {
+
+
+        AppDatabase db = Room.databaseBuilder(this.getContext(), AppDatabase.class, DATABASE_NAME).build();
+        List<DbBookmark> bookmarkList = db.bookmarksDao().getAll();
+
+        Bookmark[] bookmarks2 = new Bookmark[bookmarkList.size()];
+
+        for (int i = 0; i < bookmarkList.size(); i++) {
+            Bookmark b = Bookmark.emptyInstance();
+            b.setId(bookmarkList.get(i).getId());
+            b.setTitle(bookmarkList.get(i).getTitle());
+            b.setUrl(bookmarkList.get(i).getUrl());
+            b.setDescription(bookmarkList.get(i).getDescription());
+            //b.setTags(bookmarkList.get(i).getTags());
+            //b.setFolders(bookmarkList.get(i).getFolders());
+            bookmarks2[i] = b;
+        }
+
         mRootFolder = hierarchy;
         mBookmarkList.clear();
         mFilteredBookmarks.clear();
         mSearchTerm = "";
         mTagFilter = "";
-        mBookmarkList.addAll(Arrays.asList(bookmarks));
+        mBookmarkList.addAll(Arrays.asList(bookmarks2));
         buildCurrentView(mRootFolder);
     }
 
