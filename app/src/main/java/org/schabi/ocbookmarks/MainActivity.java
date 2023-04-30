@@ -605,28 +605,4 @@ public class MainActivity extends AppCompatActivity {
         final File dataFile = new File(getFilesDir() + File.pathSeparator + DATA_FILE_NAME);
         return dataFile.exists() ? dataFile : null;
     }
-
-    private void loadFromFile() {
-        File jsonFile = getDataFileIfExists();
-        if (jsonFile != null) {
-            StringBuilder text = new StringBuilder();
-            mainProgressBar.setVisibility(View.GONE);
-            try {
-                BufferedReader br = new BufferedReader(new FileReader(jsonFile));
-                String line;
-                while ((line = br.readLine()) != null) {
-                    text.append(line);
-                    text.append("\n");
-                }
-                br.close();
-                OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
-                Bookmark[] bookmarks = connector.getFromRawJson(new JSONArray(text.toString()));
-                mBookmarkFragment.updateData(connector.getFolders(), bookmarks);
-            } catch (JSONException je) {
-                if (BuildConfig.DEBUG) je.printStackTrace();
-            } catch (Exception e) {
-                if (BuildConfig.DEBUG) e.printStackTrace();
-            }
-        }
-    }
 }

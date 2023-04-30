@@ -6,7 +6,7 @@ public class BookmarkListElement {
     private Folder mFolder;
     private Bookmark mBookmark;
 
-    private boolean isFolder = false;
+    private boolean isFolder;
 
 
     public BookmarkListElement(Folder folder) {
