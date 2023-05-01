@@ -216,7 +216,6 @@ public class MainActivity extends AppCompatActivity {
             mBookmarkFragment = new BookmarkFragment();
             setupBookmarkFragmentListener();
         }
-
     }
 
     @Override
@@ -399,20 +398,10 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.menu_main, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onPrepareOptionsMenu(Menu menu) {
-        MenuItem backupDataItem = menu.findItem(R.id.action_backup_data);
-        if (backupDataItem != null) {
-            backupDataItem.setVisible(getDataFileIfExists() != null);
-        }
         return true;
     }
 
@@ -440,9 +429,6 @@ public class MainActivity extends AppCompatActivity {
                 IconHandler iconHandler = new IconHandler(MainActivity.this);
                 iconHandler.deleteAll();
                 reloadData();
-                return true;
-            case R.id.action_backup_data:
-                new BackupDataTask(this).execute();
                 return true;
             case android.R.id.home:
                 if (drawerLayout.isDrawerOpen(this.navigationview)) {
@@ -519,90 +505,5 @@ public class MainActivity extends AppCompatActivity {
                 setRefreshing(false);
             }
         }
-    }
-
-    private static class BackupDataTask extends AsyncTask<Void, Void, String> {
-        private WeakReference<MainActivity> activityReference;
-
-        BackupDataTask(MainActivity mainActivity) {
-            this.activityReference = new WeakReference<>(mainActivity);
-        }
-
-        @Override
-        protected String doInBackground(Void... voids) {
-            final MainActivity mainActivity = activityReference.get();
-            if (mainActivity == null || mainActivity.isFinishing()) {
-                return null;
-            }
-
-            final File dataFile = mainActivity.getDataFileIfExists();
-            if (dataFile == null) {
-                Log.e(this.getClass().getName(), DATA_FILE_NAME + " does not exist");
-                return null;
-            }
-
-            final File backupDir = mainActivity.getExternalFilesDir(null);
-            if (backupDir == null) {
-                Log.e(this.getClass().getName(), "External storage not available");
-                return null;
-            }
-
-            final File backupFile = new File(backupDir, DATA_BACKUP_FILE_NAME);
-            if (backupFile.exists() && !backupFile.delete()) {
-                Log.e(this.getClass().getName(), "Existing backup file could not be deleted");
-                return null;
-            }
-
-            try {
-                doCopy(dataFile, backupFile);
-                return backupFile.getAbsolutePath();
-            } catch (Exception e) {
-                Log.e(this.getClass().getName(), "Error creating backup of " + dataFile, e);
-                return null;
-            }
-        }
-
-        @Override
-        protected void onPostExecute(String backupFilePath) {
-            final MainActivity mainActivity = activityReference.get();
-            if (mainActivity == null || mainActivity.isFinishing()) {
-                return;
-            }
-            if (backupFilePath != null) {
-                mainActivity.mainProgressBar.setVisibility(View.GONE);
-                mainActivity.setRefreshing(false);
-                Toast.makeText(
-                        mainActivity,
-                        mainActivity.getApplicationContext().getString(
-                                R.string.backup_successful,
-                                backupFilePath),
-                        Toast.LENGTH_LONG)
-                        .show();
-            } else {
-                Toast.makeText(
-                        mainActivity,
-                        R.string.backup_failed,
-                        Toast.LENGTH_SHORT)
-                        .show();
-            }
-        }
-
-        private void doCopy(final File dataFile, final File backupFile) throws Exception {
-            try (final InputStream fis = new FileInputStream(dataFile);
-                 final OutputStream fos = new FileOutputStream(backupFile)) {
-                final byte[] buffer = new byte[1024];
-
-                int length;
-                while ((length = fis.read(buffer)) > 0) {
-                    fos.write(buffer, 0, length);
-                }
-                fos.flush();
-            }
-        }
-    }
-
-    private File getDataFileIfExists() {
-        final File dataFile = new File(getFilesDir() + File.pathSeparator + DATA_FILE_NAME);
-        return dataFile.exists() ? dataFile : null;
     }
 }
