@@ -24,6 +24,7 @@ import com.nextcloud.android.sso.model.SingleSignOnAccount;
 import org.schabi.ocbookmarks.REST.RequestException;
 import org.schabi.ocbookmarks.REST.model.Bookmark;
 import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
+import org.schabi.ocbookmarks.REST.model.Folder;
 import org.schabi.ocbookmarks.api.SSOUtil;
 
 import java.util.ArrayList;
@@ -54,14 +55,18 @@ public class QuickaddBookmarkActivity extends AppCompatActivity {
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         String tags = prefs.getString("pref_quickadd_default_tags", getString(R.string.pref_quickadd_default_tags_default));
+        int folder = prefs.getInt("pref_add_default_folder", Folder.ROOT_ID);
 
-        ArrayList<String> list;
-        list = new ArrayList<String>();
+        ArrayList<Integer> folders = new ArrayList<Integer>();
+        folders.add(folder);
+        bookmark.setFolders(folders);
+
+
+        ArrayList<String> list = new ArrayList<>();
         for (String s : tags.split(",")) {
             list.add(String.valueOf(s));
         }
         bookmark.setTags(list);
-
 
 
         ExecutorService executor = Executors.newSingleThreadExecutor();
