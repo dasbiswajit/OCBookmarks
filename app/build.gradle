@@ -22,7 +22,7 @@ android {
         targetSdkVersion 33
         versionCode 23
         versionName "1.23"
-        applicationId "org.bisw.nxbookmarks"
+        applicationId "org.bisw.nxbookmarks.debug"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -87,7 +87,7 @@ dependencies {
         exclude group: 'com.android.support', module: 'support-annotations'
     })
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.8.0'
+    implementation 'com.google.android.material:material:1.9.0'
     implementation 'androidx.cardview:cardview:1.0.0'
     testImplementation 'junit:junit:4.13.2'
     implementation 'org.eclipse.birt.runtime.3_7_1:org.apache.commons.codec:1.3.0'
