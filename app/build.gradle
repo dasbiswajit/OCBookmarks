@@ -22,7 +22,7 @@ android {
         targetSdkVersion 33
         versionCode 23
         versionName "1.23"
-        applicationId "org.bisw.nxbookmarks.debug"
+        applicationId "org.bisw.nxbookmarks"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
