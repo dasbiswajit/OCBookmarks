@@ -1,34 +1,29 @@
-package org.schabi.ocbookmarks.REST.model;
+package org.schabi.ocbookmarks.model
 
-public class BookmarkListElement {
+class BookmarkListElement {
 
+    private var mFolder: Folder? = null
 
-    private Folder mFolder;
-    private Bookmark mBookmark;
+    private var mBookmark: Bookmark? = null
 
-    private boolean isFolder;
+    var isFolder: Boolean
+        private set
 
-
-    public BookmarkListElement(Folder folder) {
-        isFolder = true;
-        mFolder = folder;
+    constructor(folder: Folder?) {
+        isFolder = true
+        mFolder = folder
     }
 
-    public BookmarkListElement(Bookmark bookmark) {
-        isFolder = false;
-        mBookmark = bookmark;
+    constructor(bookmark: Bookmark?) {
+        isFolder = false
+        mBookmark = bookmark
     }
 
-
-    public boolean isFolder() {
-        return isFolder;
+    fun getBookmark(): Bookmark? {
+        return mBookmark
     }
 
-    public Folder getFolder() {
-        return mFolder;
-    }
-
-    public Bookmark getBookmark() {
-        return mBookmark;
+    fun getFolder(): Folder? {
+        return mFolder
     }
 }

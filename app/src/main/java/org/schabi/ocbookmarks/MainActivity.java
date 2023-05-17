@@ -1,7 +1,5 @@
 package org.schabi.ocbookmarks;
 
-import static org.schabi.ocbookmarks.database.AppDatabase.DATABASE_NAME;
-
 import android.content.Intent;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -27,7 +25,6 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import androidx.room.Room;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
@@ -44,33 +41,22 @@ import com.nextcloud.android.sso.helper.SingleAccountHelper;
 import com.nextcloud.android.sso.model.SingleSignOnAccount;
 import com.nextcloud.android.sso.ui.UiExceptionManager;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.schabi.ocbookmarks.REST.model.Bookmark;
-import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
-import org.schabi.ocbookmarks.REST.model.Folder;
+import org.schabi.ocbookmarks.model.Bookmark;
+import org.schabi.ocbookmarks.api.BookmarkAPI;
+import org.schabi.ocbookmarks.api.FolderAPI;
+import org.schabi.ocbookmarks.model.Folder;
 import org.schabi.ocbookmarks.api.SSOUtil;
 import org.schabi.ocbookmarks.database.AppDatabase;
 import org.schabi.ocbookmarks.database.DbBookmark;
-import org.schabi.ocbookmarks.database.DbFolder;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 import org.schabi.ocbookmarks.listener.OnRequestReloadListener;
 import org.schabi.ocbookmarks.ui.AboutFragment;
 import org.schabi.ocbookmarks.ui.IconHandler;
 import org.schabi.ocbookmarks.ui.SettingsFragment;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileReader;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -287,9 +273,10 @@ public class MainActivity extends AppCompatActivity {
                 Handler handler = new Handler(Looper.getMainLooper());
 
                 executor.execute(() -> {
-                    OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
+
                     try {
-                        connector.deleteBookmark(bookmark);
+                        BookmarkAPI bookmarkApi = new BookmarkAPI(getApplicationContext());
+                        bookmarkApi.deleteBookmark(bookmark);
                     } catch (Exception e) {
                         Toast.makeText(
                                 MainActivity.this,
@@ -319,13 +306,11 @@ public class MainActivity extends AppCompatActivity {
         Handler handler = new Handler(Looper.getMainLooper());
 
         executor.execute(() -> {
-            OCBookmarksRestConnector connector = new OCBookmarksRestConnector(mNextcloudAPI);
-//                        loginData.token,
-//                        loginData.ssologin);
+            BookmarkAPI bookmarkApi = new BookmarkAPI(getApplicationContext());
             if(bookmark.getId() < 0) {
                 // add new bookmark
                 try {
-                    connector.addBookmark(bookmark);
+                    bookmarkApi.addBookmark(bookmark);
                 } catch (Exception e) {
                     if(BuildConfig.DEBUG) e.printStackTrace();
 
@@ -338,7 +323,7 @@ public class MainActivity extends AppCompatActivity {
                 }
             } else {
                 try {
-                    connector.editBookmark(bookmark);
+                    bookmarkApi.editBookmark(bookmark);
                 } catch (Exception e) {
                     if(BuildConfig.DEBUG) e.printStackTrace();
                     Toast.makeText(
@@ -453,22 +438,29 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private class RelodDataTask extends AsyncTask<Void, Void, Bookmark[]> {
-        AppDatabase db = Room.databaseBuilder(getApplicationContext(), AppDatabase.class, DATABASE_NAME).build();
+        AppDatabase db = AppDatabase.getDB(getApplicationContext());
         Folder root = null;
         ArrayList<String> tags = new ArrayList<>();
         protected Bookmark[] doInBackground(Void... bla) {
             try {
                 prepareSSO();
-                OCBookmarksRestConnector connector =
-                        new OCBookmarksRestConnector(mNextcloudAPI);
 
-                JSONArray data = connector.getRawBookmarks();
+                BookmarkAPI bookmarkApi = new BookmarkAPI(getApplicationContext());
+                FolderAPI folderApi = new FolderAPI(getApplicationContext());
 
-                Bookmark[] b = connector.getFromRawJson(data);
-                for (Bookmark bookmark : b) {
+
+                List<DbBookmark> changed = db.bookmarksDao().loadAllChanged();
+                for (DbBookmark bookmark: changed){
+                    Bookmark remoteBookmark = bookmarkApi.addBookmark(bookmark.asModel());
+                    db.bookmarksDao().delete(bookmark);
+                    db.bookmarksDao().insertAll(DbBookmark.Companion.asDB(remoteBookmark));
+                }
+
+                for (Bookmark bookmark : bookmarkApi.getBookmarks()) {
                     db.bookmarksDao().insertAll(DbBookmark.Companion.asDB(bookmark));
                 }
-                db.folderDao().importFromFolder(connector.getFolders());
+
+                db.folderDao().importFromFolder(folderApi.getFolders());
             } catch (Exception e) {
                 e.printStackTrace();
             }

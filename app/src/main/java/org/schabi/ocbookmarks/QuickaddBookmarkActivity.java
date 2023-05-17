@@ -21,11 +21,13 @@ import com.nextcloud.android.sso.exceptions.NoCurrentAccountSelectedException;
 import com.nextcloud.android.sso.helper.SingleAccountHelper;
 import com.nextcloud.android.sso.model.SingleSignOnAccount;
 
-import org.schabi.ocbookmarks.REST.RequestException;
-import org.schabi.ocbookmarks.REST.model.Bookmark;
-import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
-import org.schabi.ocbookmarks.REST.model.Folder;
+import org.schabi.ocbookmarks.api.BookmarkAPI;
+import org.schabi.ocbookmarks.api.rest.exceptions.RequestException;
+import org.schabi.ocbookmarks.model.Bookmark;
+import org.schabi.ocbookmarks.model.Folder;
 import org.schabi.ocbookmarks.api.SSOUtil;
+import org.schabi.ocbookmarks.database.AppDatabase;
+import org.schabi.ocbookmarks.database.DbBookmark;
 
 import java.util.ArrayList;
 import java.util.concurrent.ExecutorService;
@@ -91,11 +93,11 @@ public class QuickaddBookmarkActivity extends AppCompatActivity {
                 e.printStackTrace();
             }
 
-            OCBookmarksRestConnector connector = new OCBookmarksRestConnector(nextcloudAPI);
+            BookmarkAPI bookmarkApi = new BookmarkAPI(this);
 
             boolean bookmarkExists = false;
             try {
-                for (Bookmark remoteBookmark: connector.getTagBookmarks(list)) {
+                for (Bookmark remoteBookmark: bookmarkApi.getTagBookmarks(list)) {
                     if (remoteBookmark.getTitle().equals(bookmark.getTitle())
                             && remoteBookmark.getUrl().equals(bookmark.getUrl())) {
                         bookmarkExists = true;
@@ -108,7 +110,11 @@ public class QuickaddBookmarkActivity extends AppCompatActivity {
 
             if(!bookmarkExists){
                 try {
-                    connector.addBookmark(bookmark);
+                    //connector.addBookmark(bookmark);
+                    AppDatabase db = AppDatabase.getDB(getApplicationContext());
+                    DbBookmark newB = DbBookmark.Companion.asDB(bookmark);
+                    newB.setChanged();
+                    db.bookmarksDao().insertAll(newB);
                 } catch (Exception e) {
                     if(BuildConfig.DEBUG) e.printStackTrace();
                     result = getString(R.string.could_not_add_bookmark);

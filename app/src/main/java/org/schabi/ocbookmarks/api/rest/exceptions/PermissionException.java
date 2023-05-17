@@ -1,6 +1,4 @@
-package org.schabi.ocbookmarks.REST;
-
-import java.io.IOException;
+package org.schabi.ocbookmarks.api.rest.exceptions;
 
 /**
  * Created by the-scrabi on 14.05.17.

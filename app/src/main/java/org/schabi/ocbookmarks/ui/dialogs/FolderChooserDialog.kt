@@ -10,8 +10,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.room.Room.databaseBuilder
 import org.schabi.ocbookmarks.R
-import org.schabi.ocbookmarks.REST.model.BookmarkListElement
-import org.schabi.ocbookmarks.REST.model.Folder
+import org.schabi.ocbookmarks.model.BookmarkListElement
+import org.schabi.ocbookmarks.model.Folder
 import org.schabi.ocbookmarks.database.AppDatabase
 import org.schabi.ocbookmarks.listener.FolderListener
 import org.schabi.ocbookmarks.ui.BookmarksRecyclerViewAdapter

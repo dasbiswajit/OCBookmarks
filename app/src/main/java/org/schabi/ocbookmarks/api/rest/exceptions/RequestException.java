@@ -1,4 +1,4 @@
-package org.schabi.ocbookmarks.REST;
+package org.schabi.ocbookmarks.api.rest.exceptions;
 
 import java.io.IOException;
 
@@ -24,27 +24,27 @@ public class RequestException extends IOException {
 
 
     @Deprecated
-    RequestException(String message, Exception e) {
+    public RequestException(String message, Exception e) {
         super(message, e);
     }
 
-    RequestException(Exception e) {
+    public RequestException(Exception e) {
         super(e);
     }
 
 
     @Deprecated
-    RequestException(String message) {
+    public RequestException(String message) {
         super(message);
     }
 
     @Deprecated
-    RequestException(String message, ERROR error) {
+    public RequestException(String message, ERROR error) {
         super(message);
         mError = error;
     }
 
-    RequestException(ERROR error) {
+    public RequestException(ERROR error) {
         super(error.name());
         mError = error;
     }

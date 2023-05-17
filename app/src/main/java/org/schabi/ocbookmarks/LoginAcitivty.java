@@ -1,6 +1,5 @@
 package org.schabi.ocbookmarks;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -25,8 +24,8 @@ import com.nextcloud.android.sso.exceptions.NoCurrentAccountSelectedException;
 import com.nextcloud.android.sso.helper.SingleAccountHelper;
 import com.nextcloud.android.sso.ui.UiExceptionManager;
 
-import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
-import org.schabi.ocbookmarks.REST.RequestException;
+import org.schabi.ocbookmarks.api.rest.OCBookmarksRestConnector;
+import org.schabi.ocbookmarks.api.rest.exceptions.RequestException;
 import org.schabi.ocbookmarks.api.SSOUtil;
 
 
