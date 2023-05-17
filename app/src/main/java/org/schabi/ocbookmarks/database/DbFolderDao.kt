@@ -1,7 +1,7 @@
 package org.schabi.ocbookmarks.database
 
 import androidx.room.*
-import org.schabi.ocbookmarks.REST.model.Folder
+import org.schabi.ocbookmarks.model.Folder
 
 @Dao
 interface DbFolderDao {
@@ -23,7 +23,7 @@ interface DbFolderDao {
     @Delete
     fun delete(dbFolder: DbFolder)
 
-    fun importFromFolder(folder: org.schabi.ocbookmarks.REST.model.Folder) {
+    fun importFromFolder(folder: Folder) {
         val childIDs = ArrayList<Int>();
 
         for (child in folder.children) {
