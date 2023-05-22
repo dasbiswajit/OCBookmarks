@@ -50,7 +50,7 @@ From v1.18 below features are introduced:
 
 | Multiple Accounts | SSO | Tags |  Bookmarks |
 | :--: | :--: | :--: | :--: |
-| ![Screenshot of list view](fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg) | ![Screenshot of edit mode](fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg)  | ![Screenshot of tag](fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg) | ![Screenshot of bookmark](fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg) |
+| ![Multiple accounts](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![SSO](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png)  | ![Tag](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) | ![Add bookmark](fastlane/metadata/android/en-US/images/phoneScreenshots/5.png) |
 
  
 
