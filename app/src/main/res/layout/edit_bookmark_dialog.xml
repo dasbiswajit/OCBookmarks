@@ -74,7 +74,7 @@
         android:layout_marginEnd="16dp"
         android:padding="8dp"
         android:text="@string/tags"
-        android:textColor="@color/textColor" />
+        android:textColor="@android:color/black" />
 
     <ScrollView
         android:layout_width="match_parent"
