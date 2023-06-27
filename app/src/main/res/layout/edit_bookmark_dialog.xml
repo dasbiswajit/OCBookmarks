@@ -37,7 +37,7 @@
             android:minHeight="48dp"
             android:importantForAutofill="no"
             android:textColor="@android:color/black"
-            android:textColorHint="@android:color/black" />
+            android:textColorHint="@android:color/darker_gray" />
 
     <EditText
             android:id="@+id/titleInput"
@@ -52,7 +52,7 @@
             android:importantForAutofill="no"
             android:inputType="text"
             android:textColor="@android:color/black"
-            android:textColorHint="@android:color/black" />
+            android:textColorHint="@android:color/darker_gray" />
 
     <EditText
             android:id="@+id/descriptionInput"
@@ -67,7 +67,7 @@
             android:importantForAutofill="no"
             android:inputType="text"
             android:textColor="@android:color/black"
-            android:textColorHint="@android:color/black" />
+            android:textColorHint="@android:color/darker_gray" />
 
 
     <TextView
