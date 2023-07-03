@@ -25,43 +25,49 @@
     </androidx.appcompat.widget.Toolbar>
 
     <EditText
-        android:id="@+id/urlInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/toolbar"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="16dp"
-        android:hint="@string/bookmark_url_hint"
-        android:inputType="textUri"
-        android:minHeight="48dp"
-        android:importantForAutofill="no" />
+            android:id="@+id/urlInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/toolbar"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:hint="@string/bookmark_url_hint"
+            android:inputType="textUri"
+            android:minHeight="48dp"
+            android:importantForAutofill="no"
+            android:textColor="@android:color/black"
+            android:textColorHint="@android:color/darker_gray" />
 
     <EditText
-        android:id="@+id/titleInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/urlInput"
-        android:layout_alignStart="@+id/urlInput"
-        android:layout_alignEnd="@+id/urlInput"
-        android:layout_marginTop="12dp"
-        android:hint="@string/bookmark_title_hint"
-        android:minHeight="48dp"
-        android:importantForAutofill="no"
-        android:inputType="text" />
+            android:id="@+id/titleInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/urlInput"
+            android:layout_alignStart="@+id/urlInput"
+            android:layout_alignEnd="@+id/urlInput"
+            android:layout_marginTop="12dp"
+            android:hint="@string/bookmark_title_hint"
+            android:minHeight="48dp"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:textColor="@android:color/black"
+            android:textColorHint="@android:color/darker_gray" />
 
     <EditText
-        android:id="@+id/descriptionInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/titleInput"
-        android:layout_alignStart="@+id/titleInput"
-        android:layout_alignEnd="@+id/titleInput"
-        android:layout_marginTop="12dp"
-        android:hint="@string/bookmark_description_hint"
-        android:minHeight="48dp"
-        android:importantForAutofill="no"
-        android:inputType="text" />
+            android:id="@+id/descriptionInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/titleInput"
+            android:layout_alignStart="@+id/titleInput"
+            android:layout_alignEnd="@+id/titleInput"
+            android:layout_marginTop="12dp"
+            android:hint="@string/bookmark_description_hint"
+            android:minHeight="48dp"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:textColor="@android:color/black"
+            android:textColorHint="@android:color/darker_gray" />
 
 
     <TextView
@@ -74,7 +80,7 @@
         android:layout_marginEnd="16dp"
         android:padding="8dp"
         android:text="@string/tags"
-        android:textColor="@color/textColor" />
+        android:textColor="@android:color/black" />
 
     <ScrollView
         android:layout_width="match_parent"
