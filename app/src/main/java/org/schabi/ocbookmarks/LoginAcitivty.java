@@ -177,7 +177,6 @@ public class LoginAcitivty extends AppCompatActivity {
             } else {
                 errorContainer.setVisibility(View.VISIBLE);
                 SSOUtil.invalidateAPICache();
-                SingleAccountHelper.setCurrentAccount(LoginAcitivty.this, null);
                 switch (result) {
                     case CONNECTION_FAIL:
                         errorView.setText(getString(R.string.connection_failed_login));
