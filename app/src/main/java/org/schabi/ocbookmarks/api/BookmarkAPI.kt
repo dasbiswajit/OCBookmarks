@@ -174,6 +174,14 @@ class BookmarkAPI(private val mContext: Context): API(mContext) {
         return parameter
     }
 
+    fun upload(bookmark: Bookmark): Bookmark? {
+        return if (bookmark.id == -1) {
+            addBookmark(bookmark)
+        } else {
+            editBookmark(bookmark)
+        }
+    }
+
     @Throws(RequestException::class)
     fun addBookmark(bookmark: Bookmark): Bookmark? {
         try {

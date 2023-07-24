@@ -8,7 +8,7 @@ import androidx.room.TypeConverters
 import org.schabi.ocbookmarks.database.migrations.Migrations
 
 @Database(
-    version = 2,
+    version = 3,
     entities = [DbFolder::class, DbBookmark::class]
 )
 @TypeConverters(Converters::class)
@@ -24,6 +24,7 @@ abstract class AppDatabase : RoomDatabase() {
                 DATABASE_NAME
             )
                 .addMigrations(Migrations.MIGRATION_1_2)
+                .addMigrations(Migrations.MIGRATION_2_3)
                 .build()
         }
     }

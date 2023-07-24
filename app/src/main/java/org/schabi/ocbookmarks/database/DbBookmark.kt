@@ -16,11 +16,13 @@ data class DbBookmark(
     @ColumnInfo(name = "folders") val folders: ArrayList<Int>,
     @ColumnInfo(name = "lastModified") var lastModified: Long,
     @ColumnInfo(name = "userID") var userID: String,
+    @ColumnInfo(name = "syncUpstream") var syncUpstream: Boolean,
 
 ) {
 
     fun setChanged() {
         lastModified = System.currentTimeMillis()
+        syncUpstream = true
     }
     override fun toString(): String = "DbBookmark[$id]: $title - $url"
 
@@ -46,7 +48,8 @@ data class DbBookmark(
                 bookmark.tags,
                 bookmark.folders as ArrayList<Int>,
                 0,
-                "" // TODO: Get current user
+                "", // TODO: Get current user,
+            false
             );
         }
     }

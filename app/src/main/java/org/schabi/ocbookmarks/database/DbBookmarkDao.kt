@@ -11,7 +11,7 @@ interface DbBookmarkDao {
     @Query("SELECT * FROM DbBookmark WHERE id IN (:folderIds)")
     fun loadAllByIds(folderIds: IntArray): List<DbBookmark>
 
-    @Query("SELECT * FROM DbBookmark WHERE lastModified > 0")
+    @Query("SELECT * FROM DbBookmark WHERE syncUpstream > 0")
     fun loadAllChanged(): List<DbBookmark>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -19,4 +19,9 @@ interface DbBookmarkDao {
 
     @Delete
     fun delete(dbFolder: DbBookmark)
+
+    @Update
+    fun update(dbFolder: DbBookmark)
+
+
 }

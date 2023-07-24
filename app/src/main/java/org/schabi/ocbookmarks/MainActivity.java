@@ -50,6 +50,7 @@ import org.schabi.ocbookmarks.database.AppDatabase;
 import org.schabi.ocbookmarks.database.DbBookmark;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 import org.schabi.ocbookmarks.listener.OnRequestReloadListener;
+import org.schabi.ocbookmarks.sync.Sync;
 import org.schabi.ocbookmarks.ui.AboutFragment;
 import org.schabi.ocbookmarks.ui.IconHandler;
 import org.schabi.ocbookmarks.ui.SettingsFragment;
@@ -444,23 +445,10 @@ public class MainActivity extends AppCompatActivity {
         protected Bookmark[] doInBackground(Void... bla) {
             try {
                 prepareSSO();
+                Sync sync = new Sync(MainActivity.this);
+                sync.updateRemoteBookmarks();
+                sync.updateLocal();
 
-                BookmarkAPI bookmarkApi = new BookmarkAPI(getApplicationContext());
-                FolderAPI folderApi = new FolderAPI(getApplicationContext());
-
-
-                List<DbBookmark> changed = db.bookmarksDao().loadAllChanged();
-                for (DbBookmark bookmark: changed){
-                    Bookmark remoteBookmark = bookmarkApi.addBookmark(bookmark.asModel());
-                    db.bookmarksDao().delete(bookmark);
-                    db.bookmarksDao().insertAll(DbBookmark.Companion.asDB(remoteBookmark));
-                }
-
-                for (Bookmark bookmark : bookmarkApi.getBookmarks()) {
-                    db.bookmarksDao().insertAll(DbBookmark.Companion.asDB(bookmark));
-                }
-
-                db.folderDao().importFromFolder(folderApi.getFolders());
             } catch (Exception e) {
                 e.printStackTrace();
             }
