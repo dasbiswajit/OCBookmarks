@@ -1,3 +1,42 @@
+# [v1.24](https://gitlab.com/bisada/OCBookmarks/-/tags/v1.24)
+Entering a bookmark in dark theme is almost impossible.
+- [dark theme Issues](https://gitlab.com/bisada/OCBookmarks/-/issues/99)
+
+# [v1.23](https://gitlab.com/bisada/OCBookmarks/-/tags/v1.23)
+
+Since the nextcloud app has minSDK=23, we dont need to support it any longer.
+- [Drop support to 21 :](https://gitlab.com/bisada/OCBookmarks/-/issues/95)
+- minor changes.
+
+# [v1.22](https://gitlab.com/bisada/OCBookmarks/-/tags/v1.22)
+
+Release v1.22 New UI fix
+
+**Clean UI and Fast lane updates** 
+
+<img src="/uploads/d8f90154adfced218dd50fc2ff198b0e/3.png"  width="550" height="950">
+<img src="/uploads/3125e8d3f9cf252e68cedb3f051c4b2a/4.png"  width="550" height="950">
+<img src="/uploads/8123403aa150d1aa8de055404bc13e74/4.png"  width="550" height="950">
+
+
+# [v1.21](https://gitlab.com/bisada/OCBookmarks/-/tags/v1.21)
+
+Release v1.21 is to update the f-droid.
+- fdroid fix.
+- translation fix.
+
+# [v1.20](https://gitlab.com/bisada/OCBookmarks/-/tags/v1.20)
+
+Release: V1.20 Minor fix on quick add and reauthenticate fix
+
+- [API fix: now user does need to reauthenticate the app every time opes the app.](https://gitlab.com/bisada/OCBookmarks/-/issues/68)
+- [Quickadd Fix: Check for existing bookmark before adding if exists.](https://gitlab.com/bisada/OCBookmarks/-/merge_requests/69)
+
+# [v1.19](https://gitlab.com/bisada/OCBookmarks/tags/v1.18)
+
+This release is fix for SSO.
+- [SSO issue fixed](https://gitlab.com/bisada/OCBookmarks/-/issues/83)
+
 # [v1.18](https://gitlab.com/bisada/OCBookmarks/tags/v1.18)
 This release is major release. Thanks to [newhinton](https://gitlab.com/newhinton). The following feature are released:
 - One click Quick Sharing.
