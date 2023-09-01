@@ -54,12 +54,6 @@ From v1.18 below features are introduced:
 
  
 
-
-## :checkered_flag: Planned features
-
-* [Folder Structure](https://gitlab.com/bisada/OCBookmarks/issues/17)
-
-
 ## :link: Issues
 * Please note we have identified Some issues. Please look at [Issue board](https://gitlab.com/bisada/OCBookmarks/issues) before review.
 * Feel free to send us a pull request.
