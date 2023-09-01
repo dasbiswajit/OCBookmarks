@@ -13,6 +13,9 @@ An Android front end for the Nextcloud [Bookmark App](https://github.com/nextclo
 based on the new [REST API](https://github.com/nextcloud/bookmarks/#rest-api) that was introduced
 by NextCloudBookmarks version [3.2.1](https://github.com/nextcloud/bookmarks/releases/tag/v3.2.1)
 
+## ☑ Want this project to transfer to Github? Please comment or like [here](https://gitlab.com/bisada/OCBookmarks/-/issues/87)
+
+
 From v1.18 below features are introduced:
 
 #### ☑ Now login with nextcloud single sign-on 🔊
