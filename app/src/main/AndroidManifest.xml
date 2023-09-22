@@ -28,7 +28,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".LoginAcitivty"
+            android:name=".LoginActivity"
             android:exported="true"
             android:label="@string/app_name_short"
             android:theme="@style/LoginStyle" />

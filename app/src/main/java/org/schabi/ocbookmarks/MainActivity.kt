@@ -2,16 +2,13 @@ package org.schabi.ocbookmarks
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.ImageButton
 import android.widget.LinearLayout
-import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
@@ -35,7 +32,6 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.schabi.ocbookmarks.REST.model.Bookmark
-import org.schabi.ocbookmarks.REST.model.Folder
 import org.schabi.ocbookmarks.api.SSOUtil
 import org.schabi.ocbookmarks.database.AppDatabase
 import org.schabi.ocbookmarks.databinding.ActivityMainBinding
@@ -77,7 +73,7 @@ class MainActivity : AppCompatActivity(), SyncProgressInterface {
         setContentView(binding.root)
 
         // first, check if we have sso access.
-        if (!LoginAcitivty.checkIfSSOIsDone(this.applicationContext, TAG)) {
+        if (!LoginActivity.checkIfSSOIsDone(this.applicationContext, TAG)) {
             login()
         }
         mDB = databaseBuilder(this, AppDatabase::class.java, AppDatabase.DATABASE_NAME).build()
@@ -303,7 +299,7 @@ class MainActivity : AppCompatActivity(), SyncProgressInterface {
         } catch (e: SSOException) {
             UiExceptionManager.showDialogForException(this, e)
         }
-        val intent = Intent(this, LoginAcitivty::class.java)
+        val intent = Intent(this, LoginActivity::class.java)
         startActivity(intent)
     }
 
