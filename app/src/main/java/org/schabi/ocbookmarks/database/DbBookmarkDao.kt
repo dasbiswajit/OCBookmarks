@@ -1,8 +1,7 @@
 package org.schabi.ocbookmarks.database
 
 import androidx.room.*
-import org.schabi.ocbookmarks.REST.model.Bookmark
-import org.schabi.ocbookmarks.ui.BookmarksRecyclerViewAdapter
+import org.schabi.ocbookmarks.model.Bookmark
 
 @Dao
 @TypeConverters(value = [Converters::class])

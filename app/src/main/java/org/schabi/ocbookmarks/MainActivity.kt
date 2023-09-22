@@ -2,8 +2,6 @@ package org.schabi.ocbookmarks
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
@@ -33,11 +31,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.schabi.ocbookmarks.REST.model.Bookmark
 import org.schabi.ocbookmarks.api.SSOUtil
 import org.schabi.ocbookmarks.database.AppDatabase
 import org.schabi.ocbookmarks.databinding.ActivityMainBinding
 import org.schabi.ocbookmarks.listener.BookmarkListener
+import org.schabi.ocbookmarks.model.Bookmark
 import org.schabi.ocbookmarks.sync.Sync
 import org.schabi.ocbookmarks.sync.SyncProgressInterface
 import org.schabi.ocbookmarks.ui.AboutFragment

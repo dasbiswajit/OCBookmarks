@@ -3,12 +3,11 @@ package org.schabi.ocbookmarks.sync
 import android.content.Context
 import android.util.Log
 import androidx.room.Room
-import com.nextcloud.android.sso.helper.SingleAccountHelper
 import org.schabi.ocbookmarks.R
-import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector
-import org.schabi.ocbookmarks.REST.model.Bookmark
-import org.schabi.ocbookmarks.REST.model.Folder
-import org.schabi.ocbookmarks.api.SSOUtil
+import org.schabi.ocbookmarks.api.BookmarkAPI
+import org.schabi.ocbookmarks.api.FolderAPI
+import org.schabi.ocbookmarks.model.Bookmark
+import org.schabi.ocbookmarks.model.Folder
 import org.schabi.ocbookmarks.database.AppDatabase
 import org.schabi.ocbookmarks.database.DbBookmark
 
@@ -38,20 +37,18 @@ class Sync(private var mContext: Context) {
     fun sync() {
 
         mProgessCallbacks.forEach {it.updateProgress(0, 0, mContext.getString(R.string.sync_progress_initialfetch))}
-        val ssoa = SingleAccountHelper.getCurrentSingleSignOnAccount(mContext)
-        val nextcloudAPI = SSOUtil.getNextcloudAPI(mContext, ssoa)
-
         try {
-            val connector = OCBookmarksRestConnector(nextcloudAPI)
-            val data = connector.rawBookmarks
-            val b = connector.getFromRawJson(data)
+            val bookmarkApi = BookmarkAPI(mContext)
+            val folderApi = FolderAPI(mContext)
+            val data = bookmarkApi.getRawBookmarks()
+            val b = bookmarkApi.getFromRawJson(data)
             var i = 0
             for (bookmark in b) {
                 mProgessCallbacks.forEach {it.updateProgress(i++, b.size, mContext.getString(R.string.sync_progress_initialfetch))}
                 mDB.bookmarksDao().insertAll(DbBookmark.asDB(bookmark))
             }
             mProgessCallbacks.forEach {it.updateProgress(0, 0, mContext.getString(R.string.sync_progress_processingfolder))}
-            mDB.folderDao().importFromFolder(connector.folders)
+            folderApi.getFolders()?.let { mDB.folderDao().importFromFolder(it) }
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -67,4 +64,39 @@ class Sync(private var mContext: Context) {
         }
         Log.e(TAG, "Sync: End")
     }
+
+    /*
+
+
+    private var mDatabase = getDB(mContext)
+    private var mBookmarkApi = BookmarkAPI(mContext)
+    private var mFolderApi = FolderAPI(mContext)
+
+
+
+    fun updateRemoteBookmarks() {
+        val bookmarksDatabase = mDatabase.bookmarksDao()
+
+        val changed: List<DbBookmark> = bookmarksDatabase.loadAllChanged()
+        for (bookmark in changed) {
+            val remoteBookmark = mBookmarkApi.addBookmark(bookmark.asModel())
+            if (remoteBookmark != null) {
+                bookmarksDatabase.delete(bookmark)
+                bookmarksDatabase.insertAll(asDB(remoteBookmark))
+            }
+        }
+    }
+
+    fun updateLocal() {
+        val bookmarksDatabase = mDatabase.bookmarksDao()
+        for (bookmark in mBookmarkApi.getBookmarks()) {
+            bookmarksDatabase.insertAll(asDB(bookmark!!))
+        }
+
+        mFolderApi.getFolders()?.let { mDatabase.folderDao().importFromFolder(it) }
+    }
+
+
+
+     */
 }
