@@ -110,7 +110,10 @@
     <string name="contributor">Contributor:</string>
     <string name="login_welcome">Welcome to Bookmarks</string>
     <string name="login_error_failed">Login Failed</string>
-    <string name="add_bookmark_title">Adding...</string>
+    <string name="add_bookmark_title">Adding…</string>
     <string name="login_logo_imagedescription">Bookmarks App Logo</string>
     <string name="all_bookmarks">All Bookmarks</string>
+    <string name="sync_progress_initialfetch">Fetching data…</string>
+    <string name="sync_progress_processingfolder">Storing Folders…</string>
+    <string name="sync_progress_processingtags">Storing Tags…</string>
 </resources>

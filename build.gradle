@@ -2,8 +2,6 @@
 
 buildscript {
    ext {
-      kotlin_version = '1.6.21'
-      version_navigation = '2.4.2'
       version_lifecycle_extensions = '2.2.0'
       version_coroutine = '1.6.2'
       version_preference = '1.2.0'
@@ -26,9 +24,9 @@ buildscript {
       maven { url "https://jitpack.io" }
    }
    dependencies {
-      classpath 'com.android.tools.build:gradle:7.2.2'
-      classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-      classpath "androidx.navigation:navigation-safe-args-gradle-plugin:$version_navigation"
+      classpath 'com.android.tools.build:gradle:8.1.1'
+      classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.6.21"
+      classpath "androidx.navigation:navigation-safe-args-gradle-plugin:2.7.2"
    }
 }
 

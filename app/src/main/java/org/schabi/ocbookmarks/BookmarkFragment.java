@@ -225,13 +225,13 @@ public class BookmarkFragment extends Fragment implements FolderListener {
         buildCurrentView(mCurrentFolder);
     }
 
-    public void updateData(Folder hierarchy, Bookmark[] bookmarks) {
+    public void updateData(Folder hierarchy, ArrayList<Bookmark> bookmarks) {
         mRootFolder = hierarchy;
         mBookmarkList.clear();
         mFilteredBookmarks.clear();
         mSearchTerm = "";
         mTagFilter = "";
-        mBookmarkList.addAll(Arrays.asList(bookmarks));
+        mBookmarkList.addAll(bookmarks);
         buildCurrentView(mRootFolder);
     }
 

@@ -12,6 +12,7 @@ import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.nextcloud.android.sso.AccountImporter;
@@ -28,9 +29,11 @@ import com.nextcloud.android.sso.ui.UiExceptionManager;
 import org.schabi.ocbookmarks.REST.OCBookmarksRestConnector;
 import org.schabi.ocbookmarks.REST.RequestException;
 import org.schabi.ocbookmarks.api.SSOUtil;
+import org.schabi.ocbookmarks.sync.Sync;
+import org.schabi.ocbookmarks.sync.SyncProgressInterface;
 
 
-public class LoginAcitivty extends AppCompatActivity {
+public class LoginAcitivty extends AppCompatActivity implements SyncProgressInterface {
 
     // reply info
     private static final int OK = 0;
@@ -72,13 +75,13 @@ public class LoginAcitivty extends AppCompatActivity {
                 UiExceptionManager.showDialogForException(LoginAcitivty.this, e);
             }
         });
-        checkIfSSOIsDone();
+        checkIfSSOIsDone(this.getApplicationContext(), TAG);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        checkIfSSOIsDone();
+        checkIfSSOIsDone(this.getApplicationContext(), TAG);
     }
 
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -86,8 +89,12 @@ public class LoginAcitivty extends AppCompatActivity {
         try {
             AccountImporter.onActivityResult(requestCode, resultCode, data, this, (account) -> {
                 Log.d(TAG, "Login Attempt: "+account.name);
-                SingleAccountHelper.setCurrentAccount(this.getApplicationContext(), account.name);
-                checkIfSSOIsDone();
+                SingleAccountHelper.commitCurrentAccount(this.getApplicationContext(), account.name);
+                if(checkIfSSOIsDone(this.getApplicationContext(), TAG)) {
+                    Sync sync = new Sync(this);
+                    sync.registerProgressCallback(this);
+                    sync.async();
+                }
             });
         } catch (AccountImportCancelledException e) {
             Log.i("log", "Account import has been canceled.");
@@ -106,84 +113,33 @@ public class LoginAcitivty extends AppCompatActivity {
         });
     }
 
-    private void checkIfSSOIsDone() {
+    static boolean checkIfSSOIsDone(Context context, String tag) {
+        Log.i(tag, "Try logging in!");
         try {
-            SingleAccountHelper.getCurrentSingleSignOnAccount(this.getApplicationContext());
-            // If we pass here, we do have an account set and can continue.
-            (new TestLoginTask()).execute();
+            SingleAccountHelper.getCurrentSingleSignOnAccount(context);
+            return true;
         } catch (NextcloudFilesAppAccountNotFoundException | NoCurrentAccountSelectedException e) {
-            Log.i(TAG, "No Account available. Please log in.");
+            Log.i(tag, "No Account available. Please log in.");
         }
+        return false;
     }
 
+    @Override
+    public void updateProgress(int item, int overall, @NonNull String title) {
 
-    private class TestLoginTask extends AsyncTask<Void, Void, Integer> {
-        protected Integer doInBackground(Void... params) {
-            NextcloudAPI nextcloudAPI;
-            try {
-                nextcloudAPI = SSOUtil.getNextcloudAPI(LoginAcitivty.this, SingleAccountHelper.getCurrentSingleSignOnAccount(LoginAcitivty.this));
-            } catch (NextcloudFilesAppAccountNotFoundException | NoCurrentAccountSelectedException e) {
-                e.printStackTrace();
-                return SSO_FAILED;
-            }
+    }
 
-            OCBookmarksRestConnector connector = new OCBookmarksRestConnector(nextcloudAPI);
-            try {
-                setLoadingState(true);
-                connector.testAPI();
-                return OK;
-            } catch (RequestException re) {
-                if (BuildConfig.DEBUG) {
-                    re.printStackTrace();
-                }
-                setLoadingState(false);
-                if(re.getError() == RequestException.ERROR.BOOKMARK_NOT_INSTALLED) {
-                    return BOOKMARK_NOT_INSTALLED;
-                }
-                if (re.getMessage().contains("FileNotFound")) {
-                    return FILE_NOT_FOUND;
-                }
-                if (re.getMessage().contains("UnknownHost")) {
-                    return HOST_NOT_FOUND;
-                }
-                if (re.getMessage().contains("SocketTimeout")) {
-                    return TIME_OUT;
-                }
-                re.printStackTrace();
-                return CONNECTION_FAIL;
-            } catch (Exception e) {
-                return CONNECTION_FAIL;
-            }
-        }
+    @Override
+    public void start() {
+        Log.i(TAG, "Sync: Start");
+        setLoadingState(true);
+    }
 
-        protected void onPostExecute(Integer result) {
-            if (result == OK || result == TIME_OUT) {
-                Intent intent = new Intent(mContext, MainActivity.class);
-                startActivity(intent);
-            } else {
-                errorContainer.setVisibility(View.VISIBLE);
-                switch (result) {
-                    case CONNECTION_FAIL:
-                        errorView.setText(getString(R.string.connection_failed_login));
-                        break;
-                    case HOST_NOT_FOUND:
-                        errorView.setText(getString(R.string.login_host_not_found));
-                        break;
-                    case FILE_NOT_FOUND:
-                        errorView.setText(getString(R.string.login_failed));
-                        break;
-                    case SSO_FAILED:
-                        errorView.setText(getString(R.string.sso_failed));
-                        SingleAccountHelper.setCurrentAccount(LoginAcitivty.this, null);
-                        SSOUtil.invalidateAPICache();
-                        break;
-                    case BOOKMARK_NOT_INSTALLED:
-                        errorView.setText(R.string.login_error_no_bookmarks_api);
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
+    @Override
+    public void end() {
+        Log.i(TAG, "Sync: End");
+        setLoadingState(false);
+        Intent intent = new Intent(mContext, MainActivity.class);
+        startActivity(intent);
     }
 }
