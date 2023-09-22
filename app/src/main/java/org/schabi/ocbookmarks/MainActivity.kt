@@ -2,6 +2,8 @@ package org.schabi.ocbookmarks
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
@@ -306,7 +308,7 @@ class MainActivity : AppCompatActivity(), SyncProgressInterface {
     private fun reloadData() {
         val sync = Sync(this)
         sync.registerProgressCallback(this)
-        sync.async();
+        sync.async()
     }
 
     private fun setRefreshing(refresh: Boolean) {
@@ -329,9 +331,14 @@ class MainActivity : AppCompatActivity(), SyncProgressInterface {
                     val menuItem = subMenu.add(i, i++, Menu.NONE, tag)
                     menuItem.setIcon(R.drawable.ic_tag)
                 }
-                runOnUiThread{
-                    setRefreshing(false)
-                }
+
+                // run this after a tiny delay, to prevent a racecondition with the fragment still
+                // redrawing the list. We can only update the state when not scrolling.
+                Handler(Looper.getMainLooper()).postDelayed({
+                    runOnUiThread{
+                        setRefreshing(false)
+                    }
+                }, 100)
             }
         }
     }
