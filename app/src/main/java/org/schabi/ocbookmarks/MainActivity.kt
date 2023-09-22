@@ -321,24 +321,20 @@ class MainActivity : AppCompatActivity(), SyncProgressInterface {
             withContext(Dispatchers.IO) {
                 val bookmarks = mDB.bookmarksDao().getAllAsBookmark()
                 val root = mDB.folderDao().getHierachyById(-1)
-                mBookmarkFragment.updateData(root, bookmarks)
-                val menu = mNavigationView.menu
-                menu.removeGroup(R.id.tag_group)
-                val subMenu =
-                    menu.addSubMenu(R.id.tag_group, 1, Menu.NONE, R.string.nav_drawer_tags_header)
-                var i = TAGLIST_MIN_ID
-                for (tag in mDB.tags()) {
-                    val menuItem = subMenu.add(i, i++, Menu.NONE, tag)
-                    menuItem.setIcon(R.drawable.ic_tag)
-                }
+                val tags = mDB.tags()
 
-                // run this after a tiny delay, to prevent a racecondition with the fragment still
-                // redrawing the list. We can only update the state when not scrolling.
-                Handler(Looper.getMainLooper()).postDelayed({
-                    runOnUiThread{
-                        setRefreshing(false)
+                runOnUiThread {
+                    mBookmarkFragment.updateData(root, bookmarks)
+                    val menu = mNavigationView.menu
+                    menu.removeGroup(R.id.tag_group)
+                    val subMenu =
+                        menu.addSubMenu(R.id.tag_group, 1, Menu.NONE, R.string.nav_drawer_tags_header)
+                    var i = TAGLIST_MIN_ID
+                    for (tag in tags) {
+                        val menuItem = subMenu.add(i, i++, Menu.NONE, tag)
+                        menuItem.setIcon(R.drawable.ic_tag)
                     }
-                }, 100)
+                }
             }
         }
     }
@@ -350,5 +346,6 @@ class MainActivity : AppCompatActivity(), SyncProgressInterface {
 
     override fun end() {
         setRefreshing(false)
+        loadDataIntoUi()
     }
 }
