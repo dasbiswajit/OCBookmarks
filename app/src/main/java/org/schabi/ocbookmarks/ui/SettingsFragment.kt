@@ -9,7 +9,7 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceManager
 import androidx.room.Room
 import org.schabi.ocbookmarks.R
-import org.schabi.ocbookmarks.REST.model.Folder
+import org.schabi.ocbookmarks.model.Folder
 import org.schabi.ocbookmarks.database.AppDatabase
 import org.schabi.ocbookmarks.ui.dialogs.FolderChoosenInterface
 import org.schabi.ocbookmarks.ui.dialogs.FolderChooserDialog

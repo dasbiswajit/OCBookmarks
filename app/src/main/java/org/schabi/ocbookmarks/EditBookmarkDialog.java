@@ -18,7 +18,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import org.schabi.ocbookmarks.REST.model.Bookmark;
+import org.schabi.ocbookmarks.model.Bookmark;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 import org.schabi.ocbookmarks.ui.TagsRecyclerViewAdapter;
 

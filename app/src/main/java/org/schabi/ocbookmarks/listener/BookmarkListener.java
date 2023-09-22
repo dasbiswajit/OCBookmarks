@@ -1,6 +1,6 @@
 package org.schabi.ocbookmarks.listener;
 
-import org.schabi.ocbookmarks.REST.model.Bookmark;
+import org.schabi.ocbookmarks.model.Bookmark;
 
 public interface BookmarkListener {
     void bookmarkChanged(Bookmark bookmark);

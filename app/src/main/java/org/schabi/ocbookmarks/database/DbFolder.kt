@@ -3,7 +3,7 @@ package org.schabi.ocbookmarks.database
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import org.schabi.ocbookmarks.REST.model.Folder
+import org.schabi.ocbookmarks.model.Folder
 
 @Entity
 data class DbFolder(

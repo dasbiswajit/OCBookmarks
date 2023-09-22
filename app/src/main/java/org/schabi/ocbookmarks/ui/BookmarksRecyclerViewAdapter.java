@@ -20,9 +20,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.schabi.ocbookmarks.EditBookmarkDialog;
 import org.schabi.ocbookmarks.R;
-import org.schabi.ocbookmarks.REST.model.Bookmark;
-import org.schabi.ocbookmarks.REST.model.BookmarkListElement;
-import org.schabi.ocbookmarks.REST.model.Folder;
+import org.schabi.ocbookmarks.model.Bookmark;
+import org.schabi.ocbookmarks.model.BookmarkListElement;
+import org.schabi.ocbookmarks.model.Folder;
 import org.schabi.ocbookmarks.listener.BookmarkListener;
 import org.schabi.ocbookmarks.listener.FolderListener;
 
